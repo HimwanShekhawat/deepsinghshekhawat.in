@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Awards — Deep Singh Shekhawat | Jal Prahari</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .awards-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
+    .award-card-lg {
+      border:1px solid var(--border); border-radius:8px;
+      overflow:hidden; background:var(--white);
+    }
+    .award-card-lg-img {
+      height:220px; background:var(--sand);
+      overflow:hidden;
+    }
+    .award-card-lg-img img { width:100%; height:100%; object-fit:cover; }
+    .award-card-lg-body { padding:24px; }
+    .felicitated-grid {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+      margin-top:32px;
+    }
+    .fel-card {
+      text-align:center; padding:24px 16px;
+      border:1px solid var(--border); border-radius:8px;
+      background:var(--white);
+    }
+    .fel-photo {
+      width:80px; height:80px; border-radius:50%;
+      background:var(--sand); margin:0 auto 14px;
+      overflow:hidden;
+    }
+    .fel-photo img { width:100%; height:100%; object-fit:cover; }
+    .fel-card h4 { font-size:15px; color:var(--green-dark); margin-bottom:4px; }
+    .fel-card p { font-size:12px; color:var(--muted); }
+    @media(max-width:900px){
+      .awards-grid { grid-template-columns:1fr; }
+      .felicitated-grid { grid-template-columns:repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
+    <span class="english">Jal Prahari Deep Singh Shekhawat</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="campaigns.html">Campaigns</a></li>
+    <li><a href="gallery.html">Gallery</a></li>
+    <li><a href="awards.html" class="active">Awards</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <div class="page-hero">
+    <h1>Awards &amp; Recognition</h1>
+    <p>Recognised at district, state and national levels for environmental activism</p>
+  </div>
+
+  <!-- NATIONAL AWARDS -->
+  <section>
+    <div class="container">
+      <span class="section-label">National Level</span>
+      <h2 style="margin-bottom:32px;">National Awards &amp; Honours</h2>
+      <div class="awards-grid">
+
+        <div class="award-card-lg">
+          <div class="award-card-lg-img">
+            <!--
+              =============================================
+              JAL PRAHARI AWARD PHOTO
+              Replace with:
+              <img src="images/award-jalpahari.jpg"
+                   alt="Jal Prahari Award">
+              =============================================
+            -->
+            <div class="img-placeholder">📷 Jal Prahari Award ceremony photo<br><small>images/award-jalpahari.jpg</small></div>
+          </div>
+          <div class="award-card-lg-body">
+            <span class="award-level level-national">National</span>
+            <h3>Jal Prahari Award 2023</h3>
+            <p class="by">Awarded by: Government of India</p>
+            <p class="year">Year: 2023</p>
+            <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+              Awarded by the Government of India in recognition of outstanding contribution to water conservation awareness across Rajasthan.
+            </p>
+          </div>
+        </div>
+
+        <div class="award-card-lg">
+          <div class="award-card-lg-img">
+            <!--
+              =============================================
+              RAMNATH KOVIND FELICITATION PHOTO
+              Replace with:
+              <img src="images/award-kovind.jpg"
+                   alt="Ram Nath Kovind Felicitation">
+              =============================================
+            -->
+            <div class="img-placeholder">📷 Ram Nath Kovind felicitation photo<br><small>images/award-kovind.jpg</small></div>
+          </div>
+          <div class="award-card-lg-body">
+            <span class="award-level level-national">National</span>
+            <h3>Presidential Felicitation</h3>
+            <p class="by">By: Ram Nath Kovind, Former President of India</p>
+            <p class="year">Year: 2024</p>
+            <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+              Personally felicitated by former President of India Ram Nath Kovind for his environmental activism and water conservation work.
+            </p>
+          </div>
+        </div>
+
+        <div class="award-card-lg">
+          <div class="award-card-lg-img">
+            <!--
+              =============================================
+              JAL SHAKTI MINISTRY PHOTO
+              Replace with:
+              <img src="images/award-jalshakti.jpg"
+                   alt="Jal Shakti Ministry">
+              =============================================
+            -->
+            <div class="img-placeholder">📷 Jal Shakti Ministry photo<br><small>images/award-jalshakti.jpg</small></div>
+          </div>
+          <div class="award-card-lg-body">
+            <span class="award-level level-national">National</span>
+            <h3>Ministry of Jal Shakti Recognition</h3>
+            <p class="by">By: Gajendra Singh Shekhawat, Minister of Jal Shakti</p>
+            <p class="year">Government of India</p>
+            <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+              Recognised by the Ministry of Jal Shakti, Government of India for contribution to water literacy and conservation.
+            </p>
+          </div>
+        </div>
+
+        <div class="award-card-lg">
+          <div class="award-card-lg-img">
+            <!--
+              =============================================
+              NADI YODDHA AWARD PHOTO
+              Replace with:
+              <img src="images/award-nadi.jpg"
+                   alt="Nadi Yoddha Award">
+              =============================================
+            -->
+            <div class="img-placeholder">📷 Nadi Yoddha Award photo<br><small>images/award-nadi.jpg</small></div>
+          </div>
+          <div class="award-card-lg-body">
+            <span class="award-level level-national">National</span>
+            <h3>Nadi Yoddha Award</h3>
+            <p class="by">By: Tarun Bharat Sangh</p>
+            <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+              River Warrior Award — recognising his sustained work in river and water body conservation across Rajasthan.
+            </p>
+          </div>
+        </div>
+
+        <div class="award-card-lg">
+          <div class="award-card-lg-img">
+            <div class="img-placeholder">📷 Sundarlal Bahuguna Award photo<br><small>images/award-bahuguna.jpg</small></div>
+          </div>
+          <div class="award-card-lg-body">
+            <span class="award-level level-national">National</span>
+            <h3>Sundarlal Bahuguna Award</h3>
+            <p class="by">By: Environmental Organisations</p>
+            <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+              Named after legendary environmentalist Sundarlal Bahuguna — awarded for sustained contribution to environmental activism.
+            </p>
+          </div>
+        </div>
+
+        <div class="award-card-lg">
+          <div class="award-card-lg-img">
+            <div class="img-placeholder">📷 Karma Shree Award photo<br><small>images/award-karma.jpg</small></div>
+          </div>
+          <div class="award-card-lg-body">
+            <span class="award-level level-national">National</span>
+            <h3>Karma Shree Award</h3>
+            <p class="by">By: Various institutions</p>
+            <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+              Awarded for dedicated service to environmental causes and community welfare across Rajasthan.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STATE LEVEL -->
+  <section style="background:var(--sand);">
+    <div class="container">
+      <span class="section-label">State Level</span>
+      <h2 style="margin-bottom:32px;">State Honours</h2>
+      <div class="awards-grid">
+
+        <div class="award-card-lg">
+          <div class="award-card-lg-img">
+            <!--
+              =============================================
+              STATE AWARD PHOTO
+              Replace with:
+              <img src="images/award-state.jpg"
+                   alt="State Independence Day Award">
+              =============================================
+            -->
+            <div class="img-placeholder">📷 State Independence Day Award photo<br><small>images/award-state.jpg</small></div>
+          </div>
+          <div class="award-card-lg-body">
+            <span class="award-level level-state">State</span>
+            <h3>Independence Day State Honour</h3>
+            <p class="by">By: Bhajanlal Sharma, Chief Minister of Rajasthan</p>
+            <p class="year">Year: 2026</p>
+            <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+              Honoured at the state level on Independence Day 2026 by the Chief Minister of Rajasthan for environmental activism.
+            </p>
+          </div>
+        </div>
+
+        <div class="award-card-lg">
+          <div class="award-card-lg-img">
+            <div class="img-placeholder">📷 Rajendra Singh felicitation photo<br><small>images/award-rajendra.jpg</small></div>
+          </div>
+          <div class="award-card-lg-body">
+            <span class="award-level level-state">National</span>
+            <h3>Felicitation by Waterman of India</h3>
+            <p class="by">By: Dr. Rajendra Singh, Waterman of India</p>
+            <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+              Recognised and felicitated by mentor Dr. Rajendra Singh for carrying forward the water conservation mission across Rajasthan.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- DISTRICT LEVEL -->
+  <section>
+    <div class="container">
+      <span class="section-label">District Level</span>
+      <h2 style="margin-bottom:32px;">District Honours</h2>
+      <div class="awards-grid" style="grid-template-columns: 1fr 1fr;">
+
+        <div class="award-card-lg">
+          <div class="award-card-lg-img">
+            <!--
+              =============================================
+              DISTRICT COLLECTOR PHOTO
+              Replace with:
+              <img src="images/award-collector.jpg"
+                   alt="District Collector Felicitation">
+              =============================================
+            -->
+            <div class="img-placeholder">📷 District Collector felicitation photo<br><small>images/award-collector.jpg</small></div>
+          </div>
+          <div class="award-card-lg-body">
+            <span class="award-level level-district">District</span>
+            <h3>District Collector Felicitation</h3>
+            <p class="by">By: District Collector, Kotputli-Behror</p>
+            <p class="year">Year: 2024</p>
+            <p style="font-size:14px; color:var(--muted); margin-top:12px;">
+              Felicitated by the District Collector of Kotputli-Behror for grassroots environmental campaigns across the district.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FELICITATED BY -->
+  <section style="background:var(--sand);">
+    <div class="container">
+      <span class="section-label">Prominent Personalities</span>
+      <h2 style="margin-bottom:8px;">Felicitated By</h2>
+      <p style="color:var(--muted); margin-bottom:32px;">
+        Prominent individuals who have recognised and felicitated Deep Singh Shekhawat
+      </p>
+      <div class="felicitated-grid">
+
+        <div class="fel-card">
+          <div class="fel-photo">
+            <!--
+              =============================================
+              PERSONALITY PHOTO
+              Replace with:
+              <img src="images/person-kovind.jpg"
+                   alt="Ram Nath Kovind">
+              =============================================
+            -->
+            <div class="img-placeholder" style="height:100%; font-size:10px;">📷</div>
+          </div>
+          <h4>Ram Nath Kovind</h4>
+          <p>Former President of India</p>
+        </div>
+
+        <div class="fel-card">
+          <div class="fel-photo">
+            <div class="img-placeholder" style="height:100%; font-size:10px;">📷</div>
+          </div>
+          <h4>Gajendra Singh Shekhawat</h4>
+          <p>Minister of Jal Shakti, Government of India</p>
+        </div>
+
+        <div class="fel-card">
+          <div class="fel-photo">
+            <div class="img-placeholder" style="height:100%; font-size:10px;">📷</div>
+          </div>
+          <h4>Dr. Rajendra Singh</h4>
+          <p>Waterman of India, Ramon Magsaysay Laureate</p>
+        </div>
+
+        <div class="fel-card">
+          <div class="fel-photo">
+            <div class="img-placeholder" style="height:100%; font-size:10px;">📷</div>
+          </div>
+          <h4>Bhajanlal Sharma</h4>
+          <p>Chief Minister of Rajasthan</p>
+        </div>
+
+        <div class="fel-card">
+          <div class="fel-photo">
+            <div class="img-placeholder" style="height:100%; font-size:10px;">📷</div>
+          </div>
+          <h4>Rajyavardhan Singh Rathore</h4>
+          <p>Member of Parliament</p>
+        </div>
+
+        <div class="fel-card">
+          <div class="fel-photo">
+            <div class="img-placeholder" style="height:100%; font-size:10px;">📷</div>
+          </div>
+          <h4>Rao Rajendra Singh</h4>
+          <p>Member of Parliament</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
+        <span class="english">Jal Prahari Deep Singh Shekhawat</span>
+        <p>Environmental activist from Badnagar, Kotputli-Behror, Rajasthan.</p>
+      </div>
+      <div><h4>Pages</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+        <li><a href="campaigns.html">Campaigns</a></li><li><a href="gallery.html">Gallery</a></li>
+        <li><a href="awards.html">Awards</a></li><li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
+        <li><a href="mailto:info@example.com">info@example.com</a></li>
+      </ul></div>
+    </div>
+    <p class="footer-bottom">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</p>
+  </div>
+</footer>
+</body>
+</html>

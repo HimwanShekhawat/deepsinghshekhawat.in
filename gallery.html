@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gallery — Deep Singh Shekhawat | Jal Prahari</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .tab-bar {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .tab-btn {
+      padding: 10px 20px; border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--white); cursor: pointer;
+      font-size: 14px; font-weight: 500;
+      color: var(--muted); transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--green-mid);
+      color: var(--white); border-color: var(--green-mid);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .gallery-grid-lg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .gallery-grid-lg .gallery-item {
+      aspect-ratio: 4/3;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--sand);
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery-grid-lg .gallery-item img {
+      width:100%; height:100%; object-fit:cover;
+      transition: transform 0.3s;
+    }
+    .gallery-grid-lg .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-caption {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      color: var(--white); font-size: 12px;
+      padding: 20px 12px 10px;
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .gallery-grid-lg .gallery-item:hover .gallery-caption { opacity: 1; }
+    @media(max-width:900px){
+      .gallery-grid-lg { grid-template-columns: repeat(2,1fr); }
+    }
+    @media(max-width:480px){
+      .gallery-grid-lg { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
+    <span class="english">Jal Prahari Deep Singh Shekhawat</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="campaigns.html">Campaigns</a></li>
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="awards.html">Awards</a></li>
+    <li><a href="news.html">News</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page">
+
+  <div class="page-hero">
+    <h1>Gallery</h1>
+    <p>Photos from campaigns, padyatras, pani panchayats, award ceremonies and more</p>
+  </div>
+
+  <section>
+    <div class="container">
+
+      <!-- TAB BAR -->
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="showTab('padyatra')">Padyatra</button>
+        <button class="tab-btn" onclick="showTab('schools')">Schools &amp; Colleges</button>
+        <button class="tab-btn" onclick="showTab('plantation')">Tree Plantation</button>
+        <button class="tab-btn" onclick="showTab('pani')">Pani Panchayat</button>
+        <button class="tab-btn" onclick="showTab('awards')">Awards</button>
+        <button class="tab-btn" onclick="showTab('plastic')">Plastic Pen Abhiyan</button>
+        <button class="tab-btn" onclick="showTab('news')">Newspaper Coverage</button>
+      </div>
+
+      <!-- TAB 1: PADYATRA -->
+      <div class="tab-panel active" id="tab-padyatra">
+        <div class="gallery-grid-lg">
+          <!--
+            =============================================
+            PADYATRA PHOTOS
+            For each photo replace the div with:
+            <div class="gallery-item">
+              <img src="images/padyatra-1.jpg" alt="Caption">
+              <div class="gallery-caption">Caption text</div>
+            </div>
+            =============================================
+          -->
+          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 1<br><small>images/padyatra-1.jpg</small></div><div class="gallery-caption">Barefoot walk across Rajasthan</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 2<br><small>images/padyatra-2.jpg</small></div><div class="gallery-caption">Walking through village</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 3<br><small>images/padyatra-3.jpg</small></div><div class="gallery-caption">Community gathering</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 4<br><small>images/padyatra-4.jpg</small></div><div class="gallery-caption">Barefoot on road</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 5<br><small>images/padyatra-5.jpg</small></div><div class="gallery-caption">Village visit</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 6<br><small>images/padyatra-6.jpg</small></div><div class="gallery-caption">People joining padyatra</div></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SCHOOLS -->
+      <div class="tab-panel" id="tab-schools">
+        <div class="gallery-grid-lg">
+          <div class="gallery-item"><div class="img-placeholder">📷 School Event 1<br><small>images/school-1.jpg</small></div><div class="gallery-caption">Awareness session at school</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 School Event 2<br><small>images/school-2.jpg</small></div><div class="gallery-caption">Students taking pledge</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 School Event 3<br><small>images/school-3.jpg</small></div><div class="gallery-caption">College awareness programme</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 School Event 4<br><small>images/school-4.jpg</small></div><div class="gallery-caption">Interactive session with students</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 School Event 5<br><small>images/school-5.jpg</small></div><div class="gallery-caption">Environmental pledge</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 School Event 6<br><small>images/school-6.jpg</small></div><div class="gallery-caption">Address to students</div></div>
+        </div>
+      </div>
+
+      <!-- TAB 3: PLANTATION -->
+      <div class="tab-panel" id="tab-plantation">
+        <div class="gallery-grid-lg">
+          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 1<br><small>images/plant-1.jpg</small></div><div class="gallery-caption">Planting sapling in courtyard</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 2<br><small>images/plant-2.jpg</small></div><div class="gallery-caption">Harit Badnagar Abhiyan</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 3<br><small>images/plant-3.jpg</small></div><div class="gallery-caption">Community tree plantation</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 4<br><small>images/plant-4.jpg</small></div><div class="gallery-caption">Gifting sapling at occasion</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 5<br><small>images/plant-5.jpg</small></div><div class="gallery-caption">Sapling distribution</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 6<br><small>images/plant-6.jpg</small></div><div class="gallery-caption">School plantation drive</div></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PANI PANCHAYAT -->
+      <div class="tab-panel" id="tab-pani">
+        <div class="gallery-grid-lg">
+          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 1<br><small>images/pani-1.jpg</small></div><div class="gallery-caption">Pani Panchayat gathering</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 2<br><small>images/pani-2.jpg</small></div><div class="gallery-caption">Jal Chaupal at village</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 3<br><small>images/pani-3.jpg</small></div><div class="gallery-caption">Community water pledge</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 4<br><small>images/pani-4.jpg</small></div><div class="gallery-caption">Soakage pit construction</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 5<br><small>images/pani-5.jpg</small></div><div class="gallery-caption">Water conservation awareness</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 6<br><small>images/pani-6.jpg</small></div><div class="gallery-caption">Farmers participating</div></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: AWARDS -->
+      <div class="tab-panel" id="tab-awards">
+        <div class="gallery-grid-lg">
+          <div class="gallery-item"><div class="img-placeholder">📷 Jal Prahari Award<br><small>images/award-jalpahari.jpg</small></div><div class="gallery-caption">Jal Prahari Award 2023 — Government of India</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Ramnath Kovind<br><small>images/award-kovind.jpg</small></div><div class="gallery-caption">Felicitated by Former President Ram Nath Kovind</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Jal Shakti<br><small>images/award-jalshakti.jpg</small></div><div class="gallery-caption">Ministry of Jal Shakti Recognition</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 State Award<br><small>images/award-state.jpg</small></div><div class="gallery-caption">State Level Independence Day Honour 2026</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 District Collector<br><small>images/award-collector.jpg</small></div><div class="gallery-caption">District Collector Felicitation — Kotputli-Behror</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Nadi Yoddha<br><small>images/award-nadi.jpg</small></div><div class="gallery-caption">Nadi Yoddha Award — Tarun Bharat Sangh</div></div>
+        </div>
+      </div>
+
+      <!-- TAB 6: PLASTIC PEN -->
+      <div class="tab-panel" id="tab-plastic">
+        <div class="gallery-grid-lg">
+          <div class="gallery-item"><div class="img-placeholder">📷 Plastic Pen 1<br><small>images/plastic-1.jpg</small></div><div class="gallery-caption">Plastic pen collection booth</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Plastic Pen 2<br><small>images/plastic-2.jpg</small></div><div class="gallery-caption">Students depositing pens</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Human Chain<br><small>images/plastic-3.jpg</small></div><div class="gallery-caption">Human chain with collected pens at Kuned school</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Plastic Pen 4<br><small>images/plastic-4.jpg</small></div><div class="gallery-caption">Pledge for plastic-free village</div></div>
+        </div>
+      </div>
+
+      <!-- TAB 7: NEWSPAPER -->
+      <div class="tab-panel" id="tab-news">
+        <div class="gallery-grid-lg">
+          <!--
+            =============================================
+            NEWSPAPER CUTTING PHOTOS
+            You can add photos of newspaper cuttings here
+            as they are YOUR OWN PHOTOS of the cuttings
+            (not uploaded copies of the newspaper itself)
+            Replace each with:
+            <div class="gallery-item">
+              <img src="images/cutting-1.jpg"
+                   alt="Dainik Bhaskar coverage">
+              <div class="gallery-caption">
+                Dainik Bhaskar, 1 April 2023
+              </div>
+            </div>
+            =============================================
+          -->
+          <div class="gallery-item"><div class="img-placeholder">📷 Dainik Bhaskar 1 April 2023<br><small>images/cutting-1.jpg</small></div><div class="gallery-caption">Jal Prahari Award — Dainik Bhaskar, 1 April 2023</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Rajasthan Patrika 13 March 2023<br><small>images/cutting-2.jpg</small></div><div class="gallery-caption">Rajasthan Patrika, 13 March 2023</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Dainik Bhaskar 19 Sept 2024<br><small>images/cutting-3.jpg</small></div><div class="gallery-caption">Yatra Start — Dainik Bhaskar, 19 Sept 2024</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Rajasthan Patrika 14 Nov 2024<br><small>images/cutting-4.jpg</small></div><div class="gallery-caption">Kovind felicitation — Rajasthan Patrika, 14 Nov 2024</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Dainik Bhaskar 22 March 2025<br><small>images/cutting-5.jpg</small></div><div class="gallery-caption">2500 km — Dainik Bhaskar, 22 March 2025</div></div>
+          <div class="gallery-item"><div class="img-placeholder">📷 Dainik Bhaskar 17 Aug 2026<br><small>images/cutting-6.jpg</small></div><div class="gallery-caption">State honour — Dainik Bhaskar, 17 Aug 2026</div></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
+        <span class="english">Jal Prahari Deep Singh Shekhawat</span>
+        <p>Environmental activist from Badnagar, Kotputli-Behror, Rajasthan.</p>
+      </div>
+      <div><h4>Pages</h4><ul>
+        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+        <li><a href="campaigns.html">Campaigns</a></li><li><a href="gallery.html">Gallery</a></li>
+        <li><a href="awards.html">Awards</a></li><li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
+        <li><a href="mailto:info@example.com">info@example.com</a></li>
+      </ul></div>
+    </div>
+    <p class="footer-bottom">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
