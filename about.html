@@ -1,309 +1,173 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi-en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About — Deep Singh Shekhawat | Jal Prahari</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .about-photo-main {
-      border-radius: 8px; overflow: hidden;
-      aspect-ratio: 3/4; background: var(--sand);
-      position: sticky; top: 90px;
-    }
-    .about-photo-main img { width:100%; height:100%; object-fit:cover; }
-    .mission-box {
-      background: var(--green-dark); color: var(--white);
-      border-radius: 8px; padding: 32px;
-      margin-top: 32px;
-    }
-    .mission-box h3 { color: var(--green-light); margin-bottom: 16px; }
-    .mission-box p { color: rgba(255,255,255,0.8); font-size: 15px; }
-    .pillar-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 16px; margin: 32px 0;
-    }
-    .pillar-card {
-      background: var(--sand); border-radius: 8px;
-      padding: 20px; text-align: center;
-    }
-    .pillar-card .icon { font-size: 32px; margin-bottom: 10px; }
-    .pillar-card h4 { color: var(--green-dark); font-size: 15px; }
-    .pillar-card p { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .about-sticky { position: sticky; top: 90px; }
+    .about-img { border-radius:8px; overflow:hidden; aspect-ratio:3/4; background:var(--sand); }
+    .about-img img { width:100%; height:100%; object-fit:cover; }
+    .mission-box { background:var(--green-dark); color:var(--white); border-radius:8px; padding:32px; margin-top:24px; }
+    .mission-box h3 { color:var(--green-light); margin-bottom:12px; }
+    .mission-box p { color:rgba(255,255,255,0.82); font-size:15px; }
+    .pillar-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:32px 0; }
+    .pillar-card { background:var(--sand); border-radius:8px; padding:20px; text-align:center; }
+    .pillar-card .icon { font-size:32px; margin-bottom:10px; }
+    .pillar-card h4 { color:var(--green-dark); font-size:15px; }
+    .pillar-card p { font-size:13px; color:var(--muted); margin-top:6px; }
+    .story-para { color:var(--muted); margin-bottom:16px; font-size:16px; }
+    .story-h3 { color:var(--green-dark); margin:24px 0 10px; }
   </style>
 </head>
 <body>
-
 <nav>
-  <div class="nav-logo">
-    <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
-    <span class="english">Jal Prahari Deep Singh Shekhawat</span>
-  </div>
+  <a class="nav-logo" href="index.html">
+    <span class="nl-hindi">जल प्रहरी दीप सिंह शेखावत</span>
+    <span class="nl-english keep-sans">Jal Prahari Deep Singh Shekhawat</span>
+  </a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html" class="active">About</a></li>
-    <li><a href="campaigns.html">Campaigns</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-    <li><a href="awards.html">Awards</a></li>
-    <li><a href="news.html">News</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    <li><a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-hi">होम</a></li>
+    <li><a href="about.html" class="active lang-en">About</a><a href="about.html" class="active lang-hi">परिचय</a></li>
+    <li><a href="campaigns.html" class="lang-en">Campaigns</a><a href="campaigns.html" class="lang-hi">अभियान</a></li>
+    <li><a href="gallery.html" class="lang-en">Gallery</a><a href="gallery.html" class="lang-hi">गैलरी</a></li>
+    <li><a href="awards.html" class="lang-en">Awards</a><a href="awards.html" class="lang-hi">पुरस्कार</a></li>
+    <li><a href="news.html" class="lang-en">News</a><a href="news.html" class="lang-hi">समाचार</a></li>
+    <li><a href="contact.html" class="nav-cta lang-en">Contact</a><a href="contact.html" class="nav-cta lang-hi">संपर्क</a></li>
+    <li><div class="lang-toggle keep-sans"><button id="btn-en" data-lang-en class="active">EN</button><button id="btn-hi" data-lang-hi>हि</button></div></li>
   </ul>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
+<div class="mobile-menu">
+  <ul>
+    <li><a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a></li>
+    <li><a href="about.html"><span class="lang-en">About</span><span class="lang-hi">परिचय</span></a></li>
+    <li><a href="campaigns.html"><span class="lang-en">Campaigns</span><span class="lang-hi">अभियान</span></a></li>
+    <li><a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a></li>
+    <li><a href="awards.html"><span class="lang-en">Awards</span><span class="lang-hi">पुरस्कार</span></a></li>
+    <li><a href="news.html"><span class="lang-en">News</span><span class="lang-hi">समाचार</span></a></li>
+  </ul>
+  <a href="contact.html" class="m-cta"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क करें</span></a>
+  <div class="mobile-lang keep-sans">
+    <button id="m-btn-en" data-lang-en class="active">English</button>
+    <button id="m-btn-hi" data-lang-hi>हिंदी</button>
+  </div>
+</div>
 
 <div class="page">
-
   <div class="page-hero">
-    <h1>Deep Singh Shekhawat</h1>
-    <p>Jal Prahari — Environmental Activist from Badnagar, Rajasthan</p>
+    <h1 class="lang-en">Deep Singh Shekhawat</h1>
+    <h1 class="lang-hi">दीप सिंह शेखावत</h1>
+    <p class="lang-en">Jal Prahari — Environmental Activist from Badnagar, Rajasthan</p>
+    <p class="lang-hi">जल प्रहरी — बड़नगर, राजस्थान के पर्यावरण कार्यकर्ता</p>
   </div>
 
-  <!-- ABOUT MAIN -->
   <section>
     <div class="container">
       <div class="grid-2" style="align-items:start; gap:60px;">
-
-        <!-- LEFT — PHOTO -->
-        <div>
-          <div class="about-photo-main">
-            <!--
-              =============================================
-              MAIN ABOUT PAGE PORTRAIT PHOTO
-              Replace with:
-              <img src="images/DSS-about.jpg"
-                   alt="Deep Singh Shekhawat">
-              =============================================
-            -->
-            <div class="img-placeholder" style="height:100%;">
-              📷 Main portrait photo<br>
-              <small>Add: images/DSS-about.jpg</small>
-            </div>
+        <div class="about-sticky">
+          <div class="about-img">
+            <!-- ===== MAIN PORTRAIT PHOTO ===== -->
+            <!-- <img src="images/DSS-about.jpg" alt="Deep Singh Shekhawat"> -->
+            <div class="img-placeholder">📷 Main portrait<br><small>images/DSS-about.jpg</small></div>
           </div>
           <div class="mission-box">
-            <h3>उनका संकल्प</h3>
+            <h3><span class="lang-en">His Pledge</span><span class="lang-hi">उनका संकल्प</span></h3>
             <p>"जल और पेड़ ही जीवन का आधार हैं। मेरी यात्रा तब तक जारी रहेगी जब तक समाज में जल के प्रति जागरूकता पूरी तरह नहीं आ जाती।"</p>
-            <p style="margin-top:12px; font-style:italic; color:var(--green-light);">— Deep Singh Shekhawat, Jal Prahari</p>
+            <p class="lang-en" style="margin-top:10px; font-style:italic; color:var(--green-light);">"Water and trees are the foundation of life. My journey will continue until awareness about water reaches every corner of society."</p>
           </div>
         </div>
 
-        <!-- RIGHT — STORY -->
         <div>
-          <span class="section-label">His Story</span>
-          <h2 class="hindi-heading" style="margin-bottom:24px;">एक किसान के बेटे की यात्रा</h2>
+          <span class="section-label lang-en">His Story</span>
+          <span class="section-label lang-hi">उनकी कहानी</span>
+          <h2 class="hindi-heading" style="margin-bottom:24px;"><span class="lang-en">A Farmer's Son's Journey</span><span class="lang-hi">एक किसान के बेटे की यात्रा</span></h2>
 
-          <h3 style="color:var(--green-dark); margin-bottom:12px;">Early Life</h3>
-          <p style="color:var(--muted); margin-bottom:16px;">
-            Deep Singh Shekhawat was born in 1979 in Badnagar, Kotputli-Behror,
-            Rajasthan into a humble farming family. His father cultivated a small
-            piece of land to support the family. Growing up in financially
-            constrained circumstances, he engaged in manual labour alongside
-            his studies to contribute to the family's livelihood.
-          </p>
-          <p style="color:var(--muted); margin-bottom:24px;">
-            Despite the hardships, he completed his graduation from
-            <strong>Lal Bahadur Shastri Government College, Kotputli</strong>
-            in 1998, distinguishing himself as a dedicated student.
-            In 2001, after the passing of his father, the responsibility
-            of the entire family fell on his shoulders.
-          </p>
+          <h3 class="story-h3"><span class="lang-en">Early Life</span><span class="lang-hi">प्रारंभिक जीवन</span></h3>
+          <p class="story-para lang-en">Deep Singh Shekhawat was born in 1979 in Badnagar, Kotputli-Behror, Rajasthan into a humble farming family. His father cultivated a small piece of land to support the family. Despite financial hardship, he completed his graduation from Lal Bahadur Shastri Government College, Kotputli in 1998.</p>
+          <p class="story-para lang-hi">दीप सिंह शेखावत का जन्म 1979 में बड़नगर, कोटपूतली-बहरोड़, राजस्थान में एक साधारण किसान परिवार में हुआ। आर्थिक कठिनाई के बावजूद उन्होंने 1998 में लाल बहादुर शास्त्री राजकीय महाविद्यालय, कोटपूतली से स्नातक पूर्ण किया।</p>
 
-          <h3 style="color:var(--green-dark); margin-bottom:12px;">The Turning Point</h3>
-          <p style="color:var(--muted); margin-bottom:16px;">
-            The COVID-19 pandemic of 2020-21 proved to be a profound turning
-            point. Witnessing the loss of lives and the powerlessness of even
-            the most privileged, Shekhawat arrived at the conviction that only
-            service to society and Mother Earth leaves a lasting legacy.
-          </p>
-          <p style="color:var(--muted); margin-bottom:24px;">
-            Having grown up witnessing water scarcity in Rajasthan — farmers
-            investing in borewell after borewell with no water — he understood
-            the urgency of water conservation from a lived experience.
-          </p>
+          <h3 class="story-h3"><span class="lang-en">COVID-19 — The Turning Point</span><span class="lang-hi">कोविड-19 — जीवन का मोड़</span></h3>
+          <p class="story-para lang-en">The COVID-19 pandemic of 2020-21 proved to be a profound turning point. Witnessing loss of lives and the powerlessness of even the most privileged, Shekhawat arrived at the conviction that only service to society and Mother Earth leaves a lasting legacy.</p>
+          <p class="story-para lang-hi">2020-21 की कोविड-19 महामारी उनके जीवन का एक गहरा मोड़ साबित हुई। जनहानि देखकर और सबसे शक्तिशाली लोगों की असहायता देखकर, शेखावत इस विश्वास पर पहुंचे कि केवल समाज की सेवा और धरती माँ का संरक्षण ही स्थायी विरासत छोड़ता है।</p>
 
-          <h3 style="color:var(--green-dark); margin-bottom:12px;">Meeting the Waterman of India</h3>
-          <p style="color:var(--muted); margin-bottom:16px;">
-            Around 2015, Shekhawat came into contact with
-            <strong>Dr. Rajendra Singh</strong>, the renowned water
-            conservationist and Ramon Magsaysay Award laureate. Witnessing
-            his transformative work at the grassroots level, Shekhawat
-            found both inspiration and direction.
-          </p>
-          <p style="color:var(--muted); margin-bottom:32px;">
-            Under the mentorship of Dr. Rajendra Singh, he formally commenced
-            his environmental activism journey on <strong>4 September 2022</strong>.
-          </p>
+          <h3 class="story-h3"><span class="lang-en">Meeting the Waterman of India</span><span class="lang-hi">जल पुरुष डॉ. राजेंद्र सिंह से मुलाकात</span></h3>
+          <p class="story-para lang-en">Around 2015, Shekhawat came into contact with Dr. Rajendra Singh, the renowned water conservationist and Ramon Magsaysay Award laureate. Under his mentorship, he formally commenced his environmental activism on 4 September 2022.</p>
+          <p class="story-para lang-hi">लगभग 2015 में शेखावत का संपर्क प्रसिद्ध जल संरक्षक और रमन मैग्सेसे पुरस्कार विजेता डॉ. राजेंद्र सिंह से हुआ। उनके मार्गदर्शन में उन्होंने 4 सितंबर 2022 को अपनी पर्यावरण यात्रा आधिकारिक रूप से शुरू की।</p>
 
-          <h3 style="color:var(--green-dark); margin-bottom:12px;">Why Barefoot?</h3>
-          <p style="color:var(--muted); margin-bottom:16px;">
-            Since September 2024, Shekhawat conducts all his campaigns barefoot —
-            walking from village to village without footwear in all conditions.
-            The barefoot practice is a symbolic act of connection with the earth,
-            rooted in humility and simplicity.
-          </p>
-          <p style="color:var(--muted); margin-bottom:32px;">
-            Walking on hot summer roads, cold winter ground, and rough terrain —
-            the visible discomfort draws immediate attention and builds an
-            emotional connection with communities, encouraging them to
-            engage with environmental issues.
-          </p>
+          <h3 class="story-h3"><span class="lang-en">Why Barefoot?</span><span class="lang-hi">नंगे पांव क्यों?</span></h3>
+          <p class="story-para lang-en">Since September 2024, Shekhawat conducts all campaigns barefoot — a symbolic act of connection with the earth. The visible discomfort draws immediate attention and builds an emotional connection with communities.</p>
+          <p class="story-para lang-hi">सितंबर 2024 से शेखावत सभी अभियान नंगे पांव करते हैं — यह धरती से जुड़ाव का प्रतीकात्मक कार्य है। दिखाई देने वाली तकलीफ तुरंत ध्यान खींचती है और समुदायों के साथ भावनात्मक संबंध बनाती है।</p>
 
-          <a href="campaigns.html" class="btn btn-green">See His Campaigns</a>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- MISSION PILLARS -->
-  <section style="background:var(--sand);">
-    <div class="container">
-      <span class="section-label">His Mission</span>
-      <h2 style="margin-bottom:32px;">5 Pillars of His Work</h2>
-      <div class="pillar-grid">
-        <div class="pillar-card">
-          <div class="icon">💧</div>
-          <h4>Water Conservation</h4>
-          <p>Pani Panchayats, Jal Choupals, rainwater harvesting soakage pits</p>
-        </div>
-        <div class="pillar-card">
-          <div class="icon">🌳</div>
-          <h4>Tree Plantation</h4>
-          <p>1 lakh trees planted. Gifting saplings at every occasion</p>
-        </div>
-        <div class="pillar-card">
-          <div class="icon">🌾</div>
-          <h4>Pesticide-Free Farming</h4>
-          <p>Educating farmers about organic and natural farming practices</p>
-        </div>
-        <div class="pillar-card">
-          <div class="icon">🚫</div>
-          <h4>Plastic-Free Environment</h4>
-          <p>Collected 1 lakh plastic pens. Plastic-free village pledges</p>
-        </div>
-        <div class="pillar-card" style="grid-column: 1/-1; max-width:50%; margin:0 auto;">
-          <div class="icon">🤝</div>
-          <h4>Drug Awareness</h4>
-          <p>Awareness against substance addiction in youth across schools</p>
+          <div style="margin-top:28px;">
+            <a href="campaigns.html" class="btn btn-green lang-en">See His Campaigns</a>
+            <a href="campaigns.html" class="btn btn-green lang-hi">उनके अभियान देखें</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- TIMELINE -->
-  <section>
+  <section style="background:var(--sand);">
     <div class="container" style="max-width:700px;">
-      <span class="section-label">Journey</span>
-      <h2 style="margin-bottom:40px;">Timeline</h2>
+      <span class="section-label lang-en">Journey</span>
+      <span class="section-label lang-hi">यात्रा</span>
+      <h2 style="margin-bottom:40px;" class="lang-en">Timeline</h2>
+      <h2 style="margin-bottom:40px;" class="lang-hi">समयरेखा</h2>
       <div class="timeline">
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">1979</p>
-          <h4>Born in Badnagar</h4>
-          <p>Born into a farming family in Badnagar, Kotputli-Behror, Rajasthan</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">1998</p>
-          <h4>Graduation</h4>
-          <p>Completed graduation from Lal Bahadur Shastri Government College, Kotputli</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">2015</p>
-          <h4>Met Dr. Rajendra Singh</h4>
-          <p>Came into contact with the Waterman of India — found inspiration and direction</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">2020–21</p>
-          <h4>COVID-19 Turning Point</h4>
-          <p>Pandemic experience deepened his conviction to dedicate life to environmental service</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">4 Sept 2022</p>
-          <h4>Started Environmental Activism</h4>
-          <p>Formally commenced Pani Kisani Jawani Samvedna Yatra</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">2023</p>
-          <h4>Jal Prahari Award</h4>
-          <p>Received Jal Prahari Award 2023 from Government of India</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">14 Nov 2024</p>
-          <h4>Felicitated by Former President</h4>
-          <p>Recognised by former President of India Ram Nath Kovind</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">17 Sept 2024</p>
-          <h4>Barefoot Padyatra Begins</h4>
-          <p>Started Pani Ped Prakriti Bachao Nange Paon Gaon-Gaon Padyatra</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">March 2025</p>
-          <h4>2,500 km Completed</h4>
-          <p>Crossed 2,500 kilometres barefoot across Rajasthan</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">Aug 2026</p>
-          <h4>State Level Honour</h4>
-          <p>Recognised at state level by Government of Rajasthan</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">Sept 2026</p>
-          <h4>3,700 km — Two Years of Padyatra</h4>
-          <p>Completed two years of barefoot padyatra, covering 3,700 km</p>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-dot"></div>
-          <p class="timeline-year">Sept 2026</p>
-          <h4>Plastic Pen Jan Abhiyan</h4>
-          <p>Launched plastic pen campaign — collected 1 lakh pens from 100+ schools</p>
-        </div>
+        <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year keep-sans">1979</p><h4><span class="lang-en">Born in Badnagar</span><span class="lang-hi">बड़नगर में जन्म</span></h4><p class="lang-en">Born into a farming family in Badnagar, Kotputli-Behror</p><p class="lang-hi">बड़नगर, कोटपूतली-बहरोड़ में किसान परिवार में जन्म</p></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year keep-sans">1998</p><h4><span class="lang-en">Graduation</span><span class="lang-hi">स्नातक</span></h4><p class="lang-en">Completed graduation from Lal Bahadur Shastri Government College, Kotputli</p><p class="lang-hi">लाल बहादुर शास्त्री राजकीय महाविद्यालय, कोटपूतली से स्नातक</p></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year keep-sans">2015</p><h4><span class="lang-en">Met Dr. Rajendra Singh</span><span class="lang-hi">डॉ. राजेंद्र सिंह से मुलाकात</span></h4><p class="lang-en">Found inspiration and direction from the Waterman of India</p><p class="lang-hi">जल पुरुष से प्रेरणा और दिशा मिली</p></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year keep-sans">4 Sept 2022</p><h4><span class="lang-en">Started Activism</span><span class="lang-hi">अभियान शुरू</span></h4><p class="lang-en">Formally commenced environmental activism journey</p><p class="lang-hi">पर्यावरण अभियान यात्रा की आधिकारिक शुरुआत</p></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year keep-sans">2023</p><h4><span class="lang-en">Jal Prahari Award</span><span class="lang-hi">जल प्रहरी अवॉर्ड</span></h4><p class="lang-en">Received Jal Prahari Award 2023 from Government of India</p><p class="lang-hi">भारत सरकार से जल प्रहरी अवॉर्ड 2023 मिला</p></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year keep-sans">17 Sept 2024</p><h4><span class="lang-en">Barefoot Padyatra Begins</span><span class="lang-hi">नंगे पांव पदयात्रा शुरू</span></h4><p class="lang-en">Started Pani Ped Prakriti Bachao barefoot march</p><p class="lang-hi">पानी पेड़ प्रकृति बचाओ नंगे पांव पदयात्रा शुरू</p></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year keep-sans">Nov 2024</p><h4><span class="lang-en">Presidential Felicitation</span><span class="lang-hi">राष्ट्रपति द्वारा सम्मान</span></h4><p class="lang-en">Felicitated by former President Ram Nath Kovind</p><p class="lang-hi">पूर्व राष्ट्रपति रामनाथ कोविंद द्वारा सम्मानित</p></div>
+        <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year keep-sans">Sept 2026</p><h4><span class="lang-en">3,700 km — Two Years</span><span class="lang-hi">3,700 किमी — दो वर्ष पूर्ण</span></h4><p class="lang-en">Completed two years and 3,700 km of barefoot padyatra</p><p class="lang-hi">नंगे पांव पदयात्रा के दो वर्ष और 3,700 किमी पूर्ण</p></div>
       </div>
     </div>
   </section>
 
+  <div class="quote-section">
+    <p class="quote-text">जल है तो कल है, जल है तो जीवन है।</p>
+    <p class="quote-english lang-en">"If there is water, there is tomorrow. If there is water, there is life."</p>
+    <span class="quote-attr">— दीप सिंह शेखावत, जल प्रहरी</span>
+  </div>
 </div>
 
 <footer>
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
-        <span class="english">Jal Prahari Deep Singh Shekhawat</span>
-        <p>Environmental activist from Badnagar, Kotputli-Behror, Rajasthan.</p>
+        <span class="fb-hindi">जल प्रहरी दीप सिंह शेखावत</span>
+        <span class="fb-english keep-sans">Jal Prahari Deep Singh Shekhawat</span>
+        <p class="lang-en">Environmental activist from Badnagar, Kotputli-Behror, Rajasthan.</p>
+        <p class="lang-hi">बड़नगर, कोटपूतली-बहरोड़, राजस्थान के पर्यावरण कार्यकर्ता।</p>
       </div>
       <div>
-        <h4>Pages</h4>
+        <h4 class="lang-en">Pages</h4><h4 class="lang-hi">पेज</h4>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="campaigns.html">Campaigns</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="awards.html">Awards</a></li>
-          <li><a href="news.html">News</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a></li>
+          <li><a href="about.html"><span class="lang-en">About</span><span class="lang-hi">परिचय</span></a></li>
+          <li><a href="campaigns.html"><span class="lang-en">Campaigns</span><span class="lang-hi">अभियान</span></a></li>
+          <li><a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a></li>
+          <li><a href="awards.html"><span class="lang-en">Awards</span><span class="lang-hi">पुरस्कार</span></a></li>
+          <li><a href="news.html"><span class="lang-en">News</span><span class="lang-hi">समाचार</span></a></li>
+          <li><a href="contact.html"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h4 class="lang-en">Contact</h4><h4 class="lang-hi">संपर्क</h4>
         <ul>
           <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
           <li><a href="mailto:info@example.com">info@example.com</a></li>
-          <li><a href="#">Badnagar, Kotputli-Behror, Rajasthan</a></li>
         </ul>
       </div>
     </div>
-    <p class="footer-bottom">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</p>
+    <p class="footer-bottom"><span class="lang-en">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</span><span class="lang-hi">© 2026 दीप सिंह शेखावत — जल प्रहरी। सर्वाधिकार सुरक्षित।</span></p>
   </div>
 </footer>
-
+<script src="script.js"></script>
 </body>
 </html>

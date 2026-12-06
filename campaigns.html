@@ -1,266 +1,179 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi-en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Campaigns — Deep Singh Shekhawat | Jal Prahari</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .campaign-block { padding: 72px 0; border-bottom: 1px solid var(--border); }
-    .campaign-block:last-child { border-bottom: none; }
-    .campaign-block.alt { background: var(--sand); }
-    .campaign-number {
-      font-size: 80px; font-weight: 700;
-      color: var(--border); line-height: 1;
-      margin-bottom: -20px;
-    }
-    .campaign-img {
-      border-radius: 8px; overflow: hidden;
-      aspect-ratio: 16/10; background: var(--sand);
-    }
-    .campaign-img img { width:100%; height:100%; object-fit:cover; display:block; }
-    .campaign-stats {
-      display: flex; gap: 32px; flex-wrap: wrap;
-      margin: 24px 0; padding: 20px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-    .c-stat { text-align: center; }
+    .c-block { padding:72px 0; border-bottom:1px solid var(--border); }
+    .c-block:last-child { border-bottom:none; }
+    .c-block.alt { background:var(--sand); }
+    .c-num { font-size:80px; font-weight:700; color:var(--border); line-height:1; margin-bottom:-16px; }
+    .c-img { border-radius:8px; overflow:hidden; aspect-ratio:16/10; background:var(--sand); }
+    .c-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .c-stats { display:flex; gap:28px; flex-wrap:wrap; margin:20px 0; padding:16px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
     .c-stat strong { display:block; font-size:28px; color:var(--green-dark); }
     .c-stat span { font-size:12px; color:var(--muted); }
-    .pledge-box {
-      background: var(--green-dark); color:var(--white);
-      border-radius:8px; padding:24px; margin-top:24px;
-    }
-    .pledge-box h4 { color:var(--green-light); margin-bottom:10px; }
+    .pledge-box { background:var(--green-dark); color:var(--white); border-radius:8px; padding:24px; margin-top:20px; }
+    .pledge-box h4 { color:var(--green-light); margin-bottom:8px; }
     .pledge-box p { font-size:14px; color:rgba(255,255,255,0.85); }
+    .para { color:var(--muted); font-size:16px; margin:14px 0; }
   </style>
 </head>
 <body>
-
 <nav>
-  <div class="nav-logo">
-    <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
-    <span class="english">Jal Prahari Deep Singh Shekhawat</span>
-  </div>
+  <a class="nav-logo" href="index.html"><span class="nl-hindi">जल प्रहरी दीप सिंह शेखावत</span><span class="nl-english keep-sans">Jal Prahari Deep Singh Shekhawat</span></a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="campaigns.html" class="active">Campaigns</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-    <li><a href="awards.html">Awards</a></li>
-    <li><a href="news.html">News</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    <li><a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-hi">होम</a></li>
+    <li><a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-hi">परिचय</a></li>
+    <li><a href="campaigns.html" class="active lang-en">Campaigns</a><a href="campaigns.html" class="active lang-hi">अभियान</a></li>
+    <li><a href="gallery.html" class="lang-en">Gallery</a><a href="gallery.html" class="lang-hi">गैलरी</a></li>
+    <li><a href="awards.html" class="lang-en">Awards</a><a href="awards.html" class="lang-hi">पुरस्कार</a></li>
+    <li><a href="news.html" class="lang-en">News</a><a href="news.html" class="lang-hi">समाचार</a></li>
+    <li><a href="contact.html" class="nav-cta lang-en">Contact</a><a href="contact.html" class="nav-cta lang-hi">संपर्क</a></li>
+    <li><div class="lang-toggle keep-sans"><button id="btn-en" data-lang-en class="active">EN</button><button id="btn-hi" data-lang-hi>हि</button></div></li>
   </ul>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
+<div class="mobile-menu">
+  <ul>
+    <li><a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a></li>
+    <li><a href="about.html"><span class="lang-en">About</span><span class="lang-hi">परिचय</span></a></li>
+    <li><a href="campaigns.html"><span class="lang-en">Campaigns</span><span class="lang-hi">अभियान</span></a></li>
+    <li><a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a></li>
+    <li><a href="awards.html"><span class="lang-en">Awards</span><span class="lang-hi">पुरस्कार</span></a></li>
+    <li><a href="news.html"><span class="lang-en">News</span><span class="lang-hi">समाचार</span></a></li>
+  </ul>
+  <a href="contact.html" class="m-cta"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क करें</span></a>
+  <div class="mobile-lang keep-sans"><button id="m-btn-en" data-lang-en class="active">English</button><button id="m-btn-hi" data-lang-hi>हिंदी</button></div>
+</div>
 
 <div class="page">
-
   <div class="page-hero">
-    <h1>Campaigns &amp; Initiatives</h1>
-    <p>Five major environmental campaigns led by Deep Singh Shekhawat across Rajasthan since 2022</p>
+    <h1 class="lang-en">Campaigns &amp; Initiatives</h1>
+    <h1 class="lang-hi">अभियान और पहल</h1>
+    <p class="lang-en">Five major environmental campaigns led by Deep Singh Shekhawat across Rajasthan since 2022</p>
+    <p class="lang-hi">2022 से दीप सिंह शेखावत के नेतृत्व में राजस्थान में पांच प्रमुख पर्यावरण अभियान</p>
   </div>
 
   <!-- CAMPAIGN 1 -->
-  <div class="campaign-block">
-    <div class="container">
-      <div class="grid-2" style="gap:60px; align-items:start;">
-        <div>
-          <p class="campaign-number">01</p>
-          <span class="section-label">Since 2022</span>
-          <h2 class="hindi-heading">पानी किसानी जवानी संवेदना यात्रा</h2>
-          <p style="font-size:16px; color:var(--muted); margin:16px 0;">
-            Pani Kisani Jawani Samvedna Yatra — "Water, Farming, Youth: A Journey of Sensitivity" — is the foundational campaign started by Shekhawat in 2022. He visits schools, colleges, villages, and community institutions delivering awareness speeches and conducting interactive sessions.
-          </p>
-          <div class="campaign-stats">
-            <div class="c-stat"><strong>500+</strong><span>Schools visited</span></div>
-            <div class="c-stat"><strong>1 Lakh</strong><span>Students reached</span></div>
-            <div class="c-stat"><strong>300</strong><span>Saplings distributed<br>at 2nd anniversary</span></div>
-          </div>
-          <div class="pledge-box">
-            <h4>Campaign Pledge</h4>
-            <p>पेड़ लगाओ, जल बचाओ, जहर की खेती बंद करो, नशाखोरी बंद करो।</p>
-            <p style="margin-top:8px; font-style:italic;">"Plant trees, save water, stop poisonous farming, stop addiction."</p>
-          </div>
-        </div>
-        <div class="campaign-img">
-          <!--
-            =============================================
-            CAMPAIGN 1 PHOTO
-            Replace with:
-            <img src="images/campaign1-samvedna.jpg"
-                 alt="Pani Kisani Jawani Samvedna Yatra">
-            =============================================
-          -->
-          <div class="img-placeholder">📷 Samvedna Yatra photo<br><small>images/campaign1-samvedna.jpg</small></div>
-        </div>
+  <div class="c-block"><div class="container"><div class="grid-2" style="gap:60px;align-items:start;">
+    <div>
+      <p class="c-num keep-sans">01</p>
+      <span class="section-label lang-en">Since 2022</span><span class="section-label lang-hi">2022 से</span>
+      <h2 class="hindi-heading">पानी किसानी जवानी संवेदना यात्रा</h2>
+      <p class="para lang-en">Pani Kisani Jawani Samvedna Yatra — "Water, Farming, Youth: A Journey of Sensitivity" — the foundational campaign started in 2022. Visits schools, colleges, villages delivering awareness speeches.</p>
+      <p class="para lang-hi">पानी किसानी जवानी संवेदना यात्रा — 2022 में शुरू हुआ मूल अभियान। स्कूल, कॉलेज, गांव — हर जगह जाकर जागरूकता फैलाते हैं।</p>
+      <div class="c-stats">
+        <div class="c-stat"><strong class="keep-sans">500+</strong><span class="lang-en">Schools visited</span><span class="lang-hi">स्कूल गए</span></div>
+        <div class="c-stat"><strong class="keep-sans">1 Lakh</strong><span class="lang-en">Students reached</span><span class="lang-hi">विद्यार्थियों तक पहुंचे</span></div>
+      </div>
+      <div class="pledge-box">
+        <h4><span class="lang-en">Campaign Pledge</span><span class="lang-hi">अभियान का संकल्प</span></h4>
+        <p>पेड़ लगाओ, जल बचाओ, जहर की खेती बंद करो, नशाखोरी बंद करो।</p>
+        <p class="lang-en" style="margin-top:8px; font-style:italic;">"Plant trees, save water, stop poisonous farming, stop addiction."</p>
       </div>
     </div>
-  </div>
+    <div class="c-img">
+      <!-- <img src="images/campaign1.jpg" alt="Samvedna Yatra"> -->
+      <div class="img-placeholder">📷 <span class="lang-en">Campaign photo</span><span class="lang-hi">अभियान फोटो</span><br><small>images/campaign1.jpg</small></div>
+    </div>
+  </div></div></div>
 
   <!-- CAMPAIGN 2 -->
-  <div class="campaign-block alt">
-    <div class="container">
-      <div class="grid-2" style="gap:60px; align-items:start;">
-        <div class="campaign-img">
-          <!--
-            =============================================
-            CAMPAIGN 2 PHOTO
-            Replace with:
-            <img src="images/campaign2-padyatra.jpg"
-                 alt="Barefoot Padyatra">
-            =============================================
-          -->
-          <div class="img-placeholder">📷 Barefoot Padyatra photo<br><small>images/campaign2-padyatra.jpg</small></div>
-        </div>
-        <div>
-          <p class="campaign-number">02</p>
-          <span class="section-label">Started 17 September 2024</span>
-          <h2 class="hindi-heading">पानी पेड़ प्रकृति बचाओ नंगे पांव पदयात्रा</h2>
-          <p style="font-size:16px; color:var(--muted); margin:16px 0;">
-            Pani Ped Prakriti Bachao Nange Paon Gaon-Gaon Padyatra — "Save Water, Trees and Nature: Barefoot Village-to-Village March" — started on 17 September 2024 coinciding with PM Narendra Modi's birthday. Shekhawat walks entirely barefoot across Rajasthan in all weather conditions.
-          </p>
-          <div class="campaign-stats">
-            <div class="c-stat"><strong>3,700</strong><span>km covered barefoot</span></div>
-            <div class="c-stat"><strong>1,000+</strong><span>Schools &amp; villages</span></div>
-            <div class="c-stat"><strong>500+</strong><span>Pani Panchayats</span></div>
-            <div class="c-stat"><strong>10 Lakh</strong><span>People reached</span></div>
-          </div>
-          <h4 style="color:var(--green-dark); margin-top:20px;">Jal Chokla Model</h4>
-          <p style="color:var(--muted); font-size:14px; margin-top:8px;">
-            Under this model, Shekhawat mobilises communities to construct soakage pits (sokhte gaddhe) for rainwater harvesting and groundwater recharge across villages, hamlets, and schools in water-stressed Rajasthan.
-          </p>
-        </div>
+  <div class="c-block alt"><div class="container"><div class="grid-2" style="gap:60px;align-items:start;">
+    <div class="c-img">
+      <!-- <img src="images/padyatra.jpg" alt="Barefoot Padyatra"> -->
+      <div class="img-placeholder">📷 <span class="lang-en">Barefoot padyatra photo</span><span class="lang-hi">नंगे पांव पदयात्रा फोटो</span><br><small>images/padyatra.jpg</small></div>
+    </div>
+    <div>
+      <p class="c-num keep-sans">02</p>
+      <span class="section-label lang-en">Started 17 September 2024</span><span class="section-label lang-hi">17 सितंबर 2024 से शुरू</span>
+      <h2 class="hindi-heading">पानी पेड़ प्रकृति बचाओ नंगे पांव पदयात्रा</h2>
+      <p class="para lang-en">Barefoot village-to-village march started on 17 September 2024 coinciding with PM Modi's birthday. Shekhawat walks entirely barefoot across Rajasthan in all weather conditions.</p>
+      <p class="para lang-hi">17 सितंबर 2024 को प्रधानमंत्री मोदी के जन्मदिन पर शुरू हुई नंगे पांव पदयात्रा। शेखावत राजस्थान में हर मौसम में बिना चप्पल चलते हैं।</p>
+      <div class="c-stats">
+        <div class="c-stat"><strong class="keep-sans">3,700</strong><span class="lang-en">km barefoot</span><span class="lang-hi">किमी नंगे पांव</span></div>
+        <div class="c-stat"><strong class="keep-sans">1,000+</strong><span class="lang-en">Schools &amp; villages</span><span class="lang-hi">स्कूल और गांव</span></div>
+        <div class="c-stat"><strong class="keep-sans">500+</strong><span class="lang-en">Pani Panchayats</span><span class="lang-hi">पानी पंचायत</span></div>
+        <div class="c-stat"><strong class="keep-sans">10 लाख</strong><span class="lang-en">People reached</span><span class="lang-hi">लोगों तक पहुंचे</span></div>
       </div>
     </div>
-  </div>
+  </div></div></div>
 
   <!-- CAMPAIGN 3 -->
-  <div class="campaign-block">
-    <div class="container">
-      <div class="grid-2" style="gap:60px; align-items:start;">
-        <div>
-          <p class="campaign-number">03</p>
-          <span class="section-label">3 Month Campaign</span>
-          <h2 class="hindi-heading">हरित बड़नगर घर-घर पौधरोपण अभियान</h2>
-          <p style="font-size:16px; color:var(--muted); margin:16px 0;">
-            Harit Badnagar Ghar-Ghar Paudharopan Abhiyan — "Green Badnagar: Door-to-Door Tree Plantation Campaign" — Shekhawat personally visited every household in Badnagar, planting a sapling in each courtyard using his own tools and at his own expense.
-          </p>
-          <div class="campaign-stats">
-            <div class="c-stat"><strong>25,000</strong><span>Saplings in 3 months</span></div>
-            <div class="c-stat"><strong>100%</strong><span>Self funded</span></div>
-            <div class="c-stat"><strong>All</strong><span>Wards &amp; colonies covered</span></div>
-          </div>
-          <p style="color:var(--muted); font-size:14px; margin-top:16px;">
-            Covered Veer Tejaji Nagar, Gandhinar, Dulhe Singh Ka Baas, Ambedkar Nagar, Awadhpuri, and all surrounding wards and colonies of Badnagar. Each family was given a pledge to care for their sapling.
-          </p>
-        </div>
-        <div class="campaign-img">
-          <!--
-            =============================================
-            CAMPAIGN 3 PHOTO
-            Replace with:
-            <img src="images/campaign3-harit.jpg"
-                 alt="Harit Badnagar Abhiyan">
-            =============================================
-          -->
-          <div class="img-placeholder">📷 Harit Badnagar photo<br><small>images/campaign3-harit.jpg</small></div>
-        </div>
+  <div class="c-block"><div class="container"><div class="grid-2" style="gap:60px;align-items:start;">
+    <div>
+      <p class="c-num keep-sans">03</p>
+      <span class="section-label lang-en">3 Month Campaign</span><span class="section-label lang-hi">3 महीने का अभियान</span>
+      <h2 class="hindi-heading">हरित बड़नगर घर-घर पौधरोपण अभियान</h2>
+      <p class="para lang-en">Personally visited every household in Badnagar, planting a sapling in each courtyard using his own tools and at his own expense.</p>
+      <p class="para lang-hi">बड़नगर के हर घर में खुद जाकर, अपने उपकरणों से और अपने खर्च पर आंगन में पौधा लगाया।</p>
+      <div class="c-stats">
+        <div class="c-stat"><strong class="keep-sans">25,000</strong><span class="lang-en">Saplings in 3 months</span><span class="lang-hi">3 माह में पौधे</span></div>
+        <div class="c-stat"><strong class="keep-sans">100%</strong><span class="lang-en">Self funded</span><span class="lang-hi">स्वयं के खर्च पर</span></div>
       </div>
     </div>
-  </div>
+    <div class="c-img">
+      <!-- <img src="images/harit-badnagar.jpg" alt="Harit Badnagar"> -->
+      <div class="img-placeholder">📷 <span class="lang-en">Plantation photo</span><span class="lang-hi">पौधरोपण फोटो</span><br><small>images/harit-badnagar.jpg</small></div>
+    </div>
+  </div></div></div>
 
   <!-- CAMPAIGN 4 -->
-  <div class="campaign-block alt">
-    <div class="container">
-      <div class="grid-2" style="gap:60px; align-items:start;">
-        <div class="campaign-img">
-          <!--
-            =============================================
-            CAMPAIGN 4 PHOTO
-            Replace with:
-            <img src="images/campaign4-plastic.jpg"
-                 alt="Plastic Pen Abhiyan">
-            =============================================
-          -->
-          <div class="img-placeholder">📷 Plastic Pen Abhiyan photo<br><small>images/campaign4-plastic.jpg</small></div>
-        </div>
-        <div>
-          <p class="campaign-number">04</p>
-          <span class="section-label">Started 17 September 2026</span>
-          <h2 class="hindi-heading">प्लास्टिक पेन जन अभियान</h2>
-          <p style="font-size:16px; color:var(--muted); margin:16px 0;">
-            Plastic Pen Jan Abhiyan — "Plastic Pen People's Campaign" — installed Plastic Booths in schools where students deposit used single-use plastic pens instead of discarding them. Students took pledges for a plastic-free life.
-          </p>
-          <div class="campaign-stats">
-            <div class="c-stat"><strong>1 Lakh</strong><span>Pens collected</span></div>
-            <div class="c-stat"><strong>100+</strong><span>Schools with booths</span></div>
-            <div class="c-stat"><strong>20+</strong><span>Villages covered</span></div>
-          </div>
-          <div class="pledge-box">
-            <h4>Campaign Message</h4>
-            <p>प्लास्टिकखोरी बंद करो, प्रदूषणखोरी बंद करो, जहरखोरी बंद करो, मिलावटखोरी बंद करो।</p>
-            <p style="margin-top:8px; font-style:italic;">"Stop plastic, stop pollution, stop poison, stop adulteration."</p>
-          </div>
-        </div>
+  <div class="c-block alt"><div class="container"><div class="grid-2" style="gap:60px;align-items:start;">
+    <div class="c-img">
+      <!-- <img src="images/plastic-pen.jpg" alt="Plastic Pen Abhiyan"> -->
+      <div class="img-placeholder">📷 <span class="lang-en">Plastic Pen photo</span><span class="lang-hi">प्लास्टिक पेन फोटो</span><br><small>images/plastic-pen.jpg</small></div>
+    </div>
+    <div>
+      <p class="c-num keep-sans">04</p>
+      <span class="section-label lang-en">Started 17 September 2026</span><span class="section-label lang-hi">17 सितंबर 2026 से शुरू</span>
+      <h2 class="hindi-heading">प्लास्टिक पेन जन अभियान</h2>
+      <p class="para lang-en">Plastic booths installed in schools where students deposit used single-use pens. Collected 1 lakh pens from 100+ schools.</p>
+      <p class="para lang-hi">स्कूलों में प्लास्टिक बूथ लगाए जहां विद्यार्थी इस्तेमाल किए हुए पेन जमा करते हैं। 100+ स्कूलों से 1 लाख पेन एकत्रित किए।</p>
+      <div class="c-stats">
+        <div class="c-stat"><strong class="keep-sans">1 लाख</strong><span class="lang-en">Pens collected</span><span class="lang-hi">पेन एकत्रित</span></div>
+        <div class="c-stat"><strong class="keep-sans">100+</strong><span class="lang-en">Schools with booths</span><span class="lang-hi">बूथ वाले स्कूल</span></div>
+      </div>
+      <div class="pledge-box">
+        <h4><span class="lang-en">Campaign Message</span><span class="lang-hi">अभियान का संदेश</span></h4>
+        <p>प्लास्टिकखोरी बंद करो, प्रदूषणखोरी बंद करो, जहरखोरी बंद करो।</p>
+        <p class="lang-en" style="margin-top:8px; font-style:italic;">"Stop plastic, stop pollution, stop poison."</p>
       </div>
     </div>
-  </div>
+  </div></div></div>
 
-  <!-- CAMPAIGN 5 — TREE GIFTING -->
-  <div class="campaign-block">
-    <div class="container">
-      <div class="grid-2" style="gap:60px; align-items:start;">
-        <div>
-          <p class="campaign-number">05</p>
-          <span class="section-label">Ongoing Practice</span>
-          <h2 class="hindi-heading">पेड़ भेंट — हर अवसर पर पौधा</h2>
-          <p style="font-size:16px; color:var(--muted); margin:16px 0;">
-            Shekhawat gifts saplings at every community occasion — births, deaths, birthdays, anniversaries, and both joyous and sorrowful events — establishing the act of planting a tree as a living tribute.
-          </p>
-          <p style="color:var(--muted); font-size:15px;">
-            This cultural shift in the community means that instead of flowers or sweets, a sapling is given — creating a living legacy for every occasion. This practice has contributed to planting over <strong>1 lakh trees</strong> across the region.
-          </p>
-        </div>
-        <div class="campaign-img">
-          <!--
-            =============================================
-            CAMPAIGN 5 PHOTO
-            Replace with:
-            <img src="images/campaign5-gifting.jpg"
-                 alt="Tree Gifting Campaign">
-            =============================================
-          -->
-          <div class="img-placeholder">📷 Tree gifting photo<br><small>images/campaign5-gifting.jpg</small></div>
-        </div>
+  <!-- CAMPAIGN 5 -->
+  <div class="c-block"><div class="container"><div class="grid-2" style="gap:60px;align-items:start;">
+    <div>
+      <p class="c-num keep-sans">05</p>
+      <span class="section-label lang-en">Ongoing</span><span class="section-label lang-hi">जारी</span>
+      <h2 class="hindi-heading">पेड़ भेंट — हर अवसर पर पौधा</h2>
+      <p class="para lang-en">Shekhawat gifts saplings at every community occasion — births, deaths, birthdays, anniversaries — establishing tree planting as a cultural gesture.</p>
+      <p class="para lang-hi">शेखावत हर सामुदायिक अवसर पर — जन्म, मृत्यु, जन्मदिन, वर्षगांठ पर — पौधे भेंट करते हैं। पेड़ लगाना एक सांस्कृतिक परंपरा बन गई है।</p>
+      <div class="c-stats">
+        <div class="c-stat"><strong class="keep-sans">1 लाख</strong><span class="lang-en">Total trees planted</span><span class="lang-hi">कुल पौधे लगाए</span></div>
       </div>
     </div>
-  </div>
+    <div class="c-img">
+      <!-- <img src="images/tree-gift.jpg" alt="Tree Gifting"> -->
+      <div class="img-placeholder">📷 <span class="lang-en">Tree gifting photo</span><span class="lang-hi">पौधा भेंट फोटो</span><br><small>images/tree-gift.jpg</small></div>
+    </div>
+  </div></div></div>
 
 </div>
-
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand">
-        <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
-        <span class="english">Jal Prahari Deep Singh Shekhawat</span>
-        <p>Environmental activist from Badnagar, Kotputli-Behror, Rajasthan.</p>
-      </div>
-      <div><h4>Pages</h4><ul>
-        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
-        <li><a href="campaigns.html">Campaigns</a></li><li><a href="gallery.html">Gallery</a></li>
-        <li><a href="awards.html">Awards</a></li><li><a href="news.html">News</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul></div>
-      <div><h4>Contact</h4><ul>
-        <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
-        <li><a href="mailto:info@example.com">info@example.com</a></li>
-        <li><a href="#">Badnagar, Kotputli-Behror, Rajasthan</a></li>
-      </ul></div>
+      <div class="footer-brand"><span class="fb-hindi">जल प्रहरी दीप सिंह शेखावत</span><span class="fb-english keep-sans">Jal Prahari Deep Singh Shekhawat</span><p class="lang-en">Environmental activist from Badnagar, Kotputli-Behror, Rajasthan.</p><p class="lang-hi">बड़नगर, कोटपूतली-बहरोड़, राजस्थान के पर्यावरण कार्यकर्ता।</p></div>
+      <div><h4 class="lang-en">Pages</h4><h4 class="lang-hi">पेज</h4><ul><li><a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a></li><li><a href="about.html"><span class="lang-en">About</span><span class="lang-hi">परिचय</span></a></li><li><a href="campaigns.html"><span class="lang-en">Campaigns</span><span class="lang-hi">अभियान</span></a></li><li><a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a></li><li><a href="awards.html"><span class="lang-en">Awards</span><span class="lang-hi">पुरस्कार</span></a></li><li><a href="news.html"><span class="lang-en">News</span><span class="lang-hi">समाचार</span></a></li><li><a href="contact.html"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></a></li></ul></div>
+      <div><h4 class="lang-en">Contact</h4><h4 class="lang-hi">संपर्क</h4><ul><li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li><li><a href="mailto:info@example.com">info@example.com</a></li></ul></div>
     </div>
-    <p class="footer-bottom">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</p>
+    <p class="footer-bottom"><span class="lang-en">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</span><span class="lang-hi">© 2026 दीप सिंह शेखावत — जल प्रहरी। सर्वाधिकार सुरक्षित।</span></p>
   </div>
 </footer>
+<script src="script.js"></script>
 </body>
 </html>

@@ -1,210 +1,164 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi-en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gallery — Deep Singh Shekhawat | Jal Prahari</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    .tab-bar {
-      display: flex; gap: 8px; flex-wrap: wrap;
-      margin-bottom: 32px;
-    }
-    .tab-btn {
-      padding: 10px 20px; border-radius: 4px;
-      border: 1px solid var(--border);
-      background: var(--white); cursor: pointer;
-      font-size: 14px; font-weight: 500;
-      color: var(--muted); transition: all 0.2s;
-      font-family: 'DM Sans', sans-serif;
-    }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--green-mid);
-      color: var(--white); border-color: var(--green-mid);
-    }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-    .gallery-grid-lg {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-    .gallery-grid-lg .gallery-item {
-      aspect-ratio: 4/3;
-      border-radius: 6px;
-      overflow: hidden;
-      background: var(--sand);
-      cursor: pointer;
-      position: relative;
-    }
-    .gallery-grid-lg .gallery-item img {
-      width:100%; height:100%; object-fit:cover;
-      transition: transform 0.3s;
-    }
-    .gallery-grid-lg .gallery-item:hover img { transform: scale(1.05); }
-    .gallery-caption {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      background: linear-gradient(transparent, rgba(0,0,0,0.7));
-      color: var(--white); font-size: 12px;
-      padding: 20px 12px 10px;
-      opacity: 0; transition: opacity 0.2s;
-    }
-    .gallery-grid-lg .gallery-item:hover .gallery-caption { opacity: 1; }
-    @media(max-width:900px){
-      .gallery-grid-lg { grid-template-columns: repeat(2,1fr); }
-    }
-    @media(max-width:480px){
-      .gallery-grid-lg { grid-template-columns: 1fr; }
-    }
+    .tab-bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:32px; }
+    .tab-btn { padding:10px 20px; border-radius:4px; border:1px solid var(--border); background:var(--white); cursor:pointer; font-size:14px; font-weight:500; color:var(--muted); transition:all 0.2s; font-family:'DM Sans',sans-serif; }
+    .tab-btn.active,.tab-btn:hover { background:var(--green-mid); color:var(--white); border-color:var(--green-mid); }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
+    .gal-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .gal-item { aspect-ratio:4/3; border-radius:6px; overflow:hidden; background:var(--sand); position:relative; cursor:pointer; }
+    .gal-item img { width:100%; height:100%; object-fit:cover; transition:transform 0.3s; }
+    .gal-item:hover img { transform:scale(1.05); }
+    .gal-cap { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent,rgba(0,0,0,0.7)); color:var(--white); font-size:12px; padding:20px 12px 10px; opacity:0; transition:opacity 0.2s; }
+    .gal-item:hover .gal-cap { opacity:1; }
+    @media(max-width:900px){ .gal-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:480px){ .gal-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
-
 <nav>
-  <div class="nav-logo">
-    <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
-    <span class="english">Jal Prahari Deep Singh Shekhawat</span>
-  </div>
+  <a class="nav-logo" href="index.html"><span class="nl-hindi">जल प्रहरी दीप सिंह शेखावत</span><span class="nl-english keep-sans">Jal Prahari Deep Singh Shekhawat</span></a>
   <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="campaigns.html">Campaigns</a></li>
-    <li><a href="gallery.html" class="active">Gallery</a></li>
-    <li><a href="awards.html">Awards</a></li>
-    <li><a href="news.html">News</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    <li><a href="index.html" class="lang-en">Home</a><a href="index.html" class="lang-hi">होम</a></li>
+    <li><a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-hi">परिचय</a></li>
+    <li><a href="campaigns.html" class="lang-en">Campaigns</a><a href="campaigns.html" class="lang-hi">अभियान</a></li>
+    <li><a href="gallery.html" class="active lang-en">Gallery</a><a href="gallery.html" class="active lang-hi">गैलरी</a></li>
+    <li><a href="awards.html" class="lang-en">Awards</a><a href="awards.html" class="lang-hi">पुरस्कार</a></li>
+    <li><a href="news.html" class="lang-en">News</a><a href="news.html" class="lang-hi">समाचार</a></li>
+    <li><a href="contact.html" class="nav-cta lang-en">Contact</a><a href="contact.html" class="nav-cta lang-hi">संपर्क</a></li>
+    <li><div class="lang-toggle keep-sans"><button id="btn-en" data-lang-en class="active">EN</button><button id="btn-hi" data-lang-hi>हि</button></div></li>
   </ul>
+  <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
 </nav>
+<div class="mobile-menu">
+  <ul>
+    <li><a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a></li>
+    <li><a href="about.html"><span class="lang-en">About</span><span class="lang-hi">परिचय</span></a></li>
+    <li><a href="campaigns.html"><span class="lang-en">Campaigns</span><span class="lang-hi">अभियान</span></a></li>
+    <li><a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a></li>
+    <li><a href="awards.html"><span class="lang-en">Awards</span><span class="lang-hi">पुरस्कार</span></a></li>
+    <li><a href="news.html"><span class="lang-en">News</span><span class="lang-hi">समाचार</span></a></li>
+  </ul>
+  <a href="contact.html" class="m-cta"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क करें</span></a>
+  <div class="mobile-lang keep-sans"><button id="m-btn-en" data-lang-en class="active">English</button><button id="m-btn-hi" data-lang-hi>हिंदी</button></div>
+</div>
 
 <div class="page">
-
   <div class="page-hero">
-    <h1>Gallery</h1>
-    <p>Photos from campaigns, padyatras, pani panchayats, award ceremonies and more</p>
+    <h1 class="lang-en">Gallery</h1><h1 class="lang-hi">गैलरी</h1>
+    <p class="lang-en">Photos from padyatras, pani panchayats, award ceremonies and campaigns</p>
+    <p class="lang-hi">पदयात्राओं, पानी पंचायतों, पुरस्कार समारोहों और अभियानों की तस्वीरें</p>
   </div>
-
   <section>
     <div class="container">
-
-      <!-- TAB BAR -->
       <div class="tab-bar">
-        <button class="tab-btn active" onclick="showTab('padyatra')">Padyatra</button>
-        <button class="tab-btn" onclick="showTab('schools')">Schools &amp; Colleges</button>
-        <button class="tab-btn" onclick="showTab('plantation')">Tree Plantation</button>
-        <button class="tab-btn" onclick="showTab('pani')">Pani Panchayat</button>
-        <button class="tab-btn" onclick="showTab('awards')">Awards</button>
-        <button class="tab-btn" onclick="showTab('plastic')">Plastic Pen Abhiyan</button>
-        <button class="tab-btn" onclick="showTab('news')">Newspaper Coverage</button>
+        <button class="tab-btn active" onclick="showTab('padyatra',this)"><span class="lang-en">Padyatra</span><span class="lang-hi">पदयात्रा</span></button>
+        <button class="tab-btn" onclick="showTab('schools',this)"><span class="lang-en">Schools</span><span class="lang-hi">स्कूल</span></button>
+        <button class="tab-btn" onclick="showTab('plantation',this)"><span class="lang-en">Plantation</span><span class="lang-hi">पौधरोपण</span></button>
+        <button class="tab-btn" onclick="showTab('pani',this)"><span class="lang-en">Pani Panchayat</span><span class="lang-hi">पानी पंचायत</span></button>
+        <button class="tab-btn" onclick="showTab('awards',this)"><span class="lang-en">Awards</span><span class="lang-hi">पुरस्कार</span></button>
+        <button class="tab-btn" onclick="showTab('plastic',this)"><span class="lang-en">Plastic Pen</span><span class="lang-hi">प्लास्टिक पेन</span></button>
+        <button class="tab-btn" onclick="showTab('news',this)"><span class="lang-en">Newspapers</span><span class="lang-hi">समाचार</span></button>
       </div>
 
-      <!-- TAB 1: PADYATRA -->
+      <!--
+        =============================================
+        HOW TO ADD PHOTOS IN GALLERY:
+        Replace each placeholder div with:
+
+        <div class="gal-item">
+          <img src="images/YOUR-PHOTO.jpg" alt="Description">
+          <div class="gal-cap">Caption here</div>
+        </div>
+
+        Photo naming suggestion:
+        padyatra-1.jpg, padyatra-2.jpg etc.
+        school-1.jpg, school-2.jpg etc.
+        plant-1.jpg, award-1.jpg etc.
+        =============================================
+      -->
+
       <div class="tab-panel active" id="tab-padyatra">
-        <div class="gallery-grid-lg">
-          <!--
-            =============================================
-            PADYATRA PHOTOS
-            For each photo replace the div with:
-            <div class="gallery-item">
-              <img src="images/padyatra-1.jpg" alt="Caption">
-              <div class="gallery-caption">Caption text</div>
-            </div>
-            =============================================
-          -->
-          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 1<br><small>images/padyatra-1.jpg</small></div><div class="gallery-caption">Barefoot walk across Rajasthan</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 2<br><small>images/padyatra-2.jpg</small></div><div class="gallery-caption">Walking through village</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 3<br><small>images/padyatra-3.jpg</small></div><div class="gallery-caption">Community gathering</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 4<br><small>images/padyatra-4.jpg</small></div><div class="gallery-caption">Barefoot on road</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 5<br><small>images/padyatra-5.jpg</small></div><div class="gallery-caption">Village visit</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Padyatra Photo 6<br><small>images/padyatra-6.jpg</small></div><div class="gallery-caption">People joining padyatra</div></div>
+        <div class="gal-grid">
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/padyatra-1.jpg</small></div><div class="gal-cap"><span class="lang-en">Barefoot walk across Rajasthan</span><span class="lang-hi">राजस्थान में नंगे पांव</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/padyatra-2.jpg</small></div><div class="gal-cap"><span class="lang-en">Walking through village</span><span class="lang-hi">गांव से गुजरते हुए</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/padyatra-3.jpg</small></div><div class="gal-cap"><span class="lang-en">Community gathering</span><span class="lang-hi">सामुदायिक सभा</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/padyatra-4.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/padyatra-5.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/padyatra-6.jpg</small></div></div>
         </div>
       </div>
 
-      <!-- TAB 2: SCHOOLS -->
       <div class="tab-panel" id="tab-schools">
-        <div class="gallery-grid-lg">
-          <div class="gallery-item"><div class="img-placeholder">📷 School Event 1<br><small>images/school-1.jpg</small></div><div class="gallery-caption">Awareness session at school</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 School Event 2<br><small>images/school-2.jpg</small></div><div class="gallery-caption">Students taking pledge</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 School Event 3<br><small>images/school-3.jpg</small></div><div class="gallery-caption">College awareness programme</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 School Event 4<br><small>images/school-4.jpg</small></div><div class="gallery-caption">Interactive session with students</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 School Event 5<br><small>images/school-5.jpg</small></div><div class="gallery-caption">Environmental pledge</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 School Event 6<br><small>images/school-6.jpg</small></div><div class="gallery-caption">Address to students</div></div>
+        <div class="gal-grid">
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/school-1.jpg</small></div><div class="gal-cap"><span class="lang-en">School awareness session</span><span class="lang-hi">स्कूल जागरूकता सत्र</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/school-2.jpg</small></div><div class="gal-cap"><span class="lang-en">Students taking pledge</span><span class="lang-hi">विद्यार्थियों का संकल्प</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/school-3.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/school-4.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/school-5.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/school-6.jpg</small></div></div>
         </div>
       </div>
 
-      <!-- TAB 3: PLANTATION -->
       <div class="tab-panel" id="tab-plantation">
-        <div class="gallery-grid-lg">
-          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 1<br><small>images/plant-1.jpg</small></div><div class="gallery-caption">Planting sapling in courtyard</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 2<br><small>images/plant-2.jpg</small></div><div class="gallery-caption">Harit Badnagar Abhiyan</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 3<br><small>images/plant-3.jpg</small></div><div class="gallery-caption">Community tree plantation</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 4<br><small>images/plant-4.jpg</small></div><div class="gallery-caption">Gifting sapling at occasion</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 5<br><small>images/plant-5.jpg</small></div><div class="gallery-caption">Sapling distribution</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Plantation 6<br><small>images/plant-6.jpg</small></div><div class="gallery-caption">School plantation drive</div></div>
+        <div class="gal-grid">
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plant-1.jpg</small></div><div class="gal-cap"><span class="lang-en">Planting in courtyard</span><span class="lang-hi">आंगन में पौधरोपण</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plant-2.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plant-3.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plant-4.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plant-5.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plant-6.jpg</small></div></div>
         </div>
       </div>
 
-      <!-- TAB 4: PANI PANCHAYAT -->
       <div class="tab-panel" id="tab-pani">
-        <div class="gallery-grid-lg">
-          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 1<br><small>images/pani-1.jpg</small></div><div class="gallery-caption">Pani Panchayat gathering</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 2<br><small>images/pani-2.jpg</small></div><div class="gallery-caption">Jal Chaupal at village</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 3<br><small>images/pani-3.jpg</small></div><div class="gallery-caption">Community water pledge</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 4<br><small>images/pani-4.jpg</small></div><div class="gallery-caption">Soakage pit construction</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 5<br><small>images/pani-5.jpg</small></div><div class="gallery-caption">Water conservation awareness</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Pani Panchayat 6<br><small>images/pani-6.jpg</small></div><div class="gallery-caption">Farmers participating</div></div>
+        <div class="gal-grid">
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/pani-1.jpg</small></div><div class="gal-cap"><span class="lang-en">Pani Panchayat gathering</span><span class="lang-hi">पानी पंचायत सभा</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/pani-2.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/pani-3.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/pani-4.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/pani-5.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/pani-6.jpg</small></div></div>
         </div>
       </div>
 
-      <!-- TAB 5: AWARDS -->
       <div class="tab-panel" id="tab-awards">
-        <div class="gallery-grid-lg">
-          <div class="gallery-item"><div class="img-placeholder">📷 Jal Prahari Award<br><small>images/award-jalpahari.jpg</small></div><div class="gallery-caption">Jal Prahari Award 2023 — Government of India</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Ramnath Kovind<br><small>images/award-kovind.jpg</small></div><div class="gallery-caption">Felicitated by Former President Ram Nath Kovind</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Jal Shakti<br><small>images/award-jalshakti.jpg</small></div><div class="gallery-caption">Ministry of Jal Shakti Recognition</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 State Award<br><small>images/award-state.jpg</small></div><div class="gallery-caption">State Level Independence Day Honour 2026</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 District Collector<br><small>images/award-collector.jpg</small></div><div class="gallery-caption">District Collector Felicitation — Kotputli-Behror</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Nadi Yoddha<br><small>images/award-nadi.jpg</small></div><div class="gallery-caption">Nadi Yoddha Award — Tarun Bharat Sangh</div></div>
+        <div class="gal-grid">
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/award-jalpahari.jpg</small></div><div class="gal-cap"><span class="lang-en">Jal Prahari Award 2023</span><span class="lang-hi">जल प्रहरी अवॉर्ड 2023</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/award-kovind.jpg</small></div><div class="gal-cap"><span class="lang-en">Felicitated by Ram Nath Kovind</span><span class="lang-hi">रामनाथ कोविंद द्वारा सम्मान</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/award-jalshakti.jpg</small></div><div class="gal-cap"><span class="lang-en">Jal Shakti Ministry</span><span class="lang-hi">जल शक्ति मंत्रालय</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/award-state.jpg</small></div><div class="gal-cap"><span class="lang-en">State Independence Day Honour</span><span class="lang-hi">राज्य स्वतंत्रता दिवस सम्मान</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/award-collector.jpg</small></div><div class="gal-cap"><span class="lang-en">District Collector Felicitation</span><span class="lang-hi">जिला कलेक्टर सम्मान</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/award-nadi.jpg</small></div><div class="gal-cap"><span class="lang-en">Nadi Yoddha Award</span><span class="lang-hi">नदी योद्धा अवॉर्ड</span></div></div>
         </div>
       </div>
 
-      <!-- TAB 6: PLASTIC PEN -->
       <div class="tab-panel" id="tab-plastic">
-        <div class="gallery-grid-lg">
-          <div class="gallery-item"><div class="img-placeholder">📷 Plastic Pen 1<br><small>images/plastic-1.jpg</small></div><div class="gallery-caption">Plastic pen collection booth</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Plastic Pen 2<br><small>images/plastic-2.jpg</small></div><div class="gallery-caption">Students depositing pens</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Human Chain<br><small>images/plastic-3.jpg</small></div><div class="gallery-caption">Human chain with collected pens at Kuned school</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Plastic Pen 4<br><small>images/plastic-4.jpg</small></div><div class="gallery-caption">Pledge for plastic-free village</div></div>
+        <div class="gal-grid">
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plastic-1.jpg</small></div><div class="gal-cap"><span class="lang-en">Plastic booth at school</span><span class="lang-hi">स्कूल में प्लास्टिक बूथ</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plastic-2.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plastic-chain.jpg</small></div><div class="gal-cap"><span class="lang-en">Human chain with plastic pens</span><span class="lang-hi">प्लास्टिक पेन से मानव श्रृंखला</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/plastic-4.jpg</small></div></div>
         </div>
       </div>
 
-      <!-- TAB 7: NEWSPAPER -->
       <div class="tab-panel" id="tab-news">
-        <div class="gallery-grid-lg">
-          <!--
-            =============================================
-            NEWSPAPER CUTTING PHOTOS
-            You can add photos of newspaper cuttings here
-            as they are YOUR OWN PHOTOS of the cuttings
-            (not uploaded copies of the newspaper itself)
-            Replace each with:
-            <div class="gallery-item">
-              <img src="images/cutting-1.jpg"
-                   alt="Dainik Bhaskar coverage">
-              <div class="gallery-caption">
-                Dainik Bhaskar, 1 April 2023
-              </div>
-            </div>
-            =============================================
-          -->
-          <div class="gallery-item"><div class="img-placeholder">📷 Dainik Bhaskar 1 April 2023<br><small>images/cutting-1.jpg</small></div><div class="gallery-caption">Jal Prahari Award — Dainik Bhaskar, 1 April 2023</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Rajasthan Patrika 13 March 2023<br><small>images/cutting-2.jpg</small></div><div class="gallery-caption">Rajasthan Patrika, 13 March 2023</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Dainik Bhaskar 19 Sept 2024<br><small>images/cutting-3.jpg</small></div><div class="gallery-caption">Yatra Start — Dainik Bhaskar, 19 Sept 2024</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Rajasthan Patrika 14 Nov 2024<br><small>images/cutting-4.jpg</small></div><div class="gallery-caption">Kovind felicitation — Rajasthan Patrika, 14 Nov 2024</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Dainik Bhaskar 22 March 2025<br><small>images/cutting-5.jpg</small></div><div class="gallery-caption">2500 km — Dainik Bhaskar, 22 March 2025</div></div>
-          <div class="gallery-item"><div class="img-placeholder">📷 Dainik Bhaskar 17 Aug 2026<br><small>images/cutting-6.jpg</small></div><div class="gallery-caption">State honour — Dainik Bhaskar, 17 Aug 2026</div></div>
+        <div class="gal-grid">
+          <!-- Add photos of newspaper cuttings here — these are YOUR OWN PHOTOS of the cuttings -->
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/cutting-1.jpg</small></div><div class="gal-cap"><span class="lang-en">Dainik Bhaskar, 1 April 2023</span><span class="lang-hi">दैनिक भास्कर, 1 अप्रैल 2023</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/cutting-2.jpg</small></div><div class="gal-cap"><span class="lang-en">Rajasthan Patrika, March 2023</span><span class="lang-hi">राजस्थान पत्रिका, मार्च 2023</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/cutting-3.jpg</small></div><div class="gal-cap"><span class="lang-en">Dainik Bhaskar, Sept 2024</span><span class="lang-hi">दैनिक भास्कर, सितंबर 2024</span></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/cutting-4.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/cutting-5.jpg</small></div></div>
+          <div class="gal-item"><div class="img-placeholder">📷<br><small>images/cutting-6.jpg</small></div></div>
         </div>
       </div>
-
     </div>
   </section>
 </div>
@@ -212,32 +166,20 @@
 <footer>
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-brand">
-        <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
-        <span class="english">Jal Prahari Deep Singh Shekhawat</span>
-        <p>Environmental activist from Badnagar, Kotputli-Behror, Rajasthan.</p>
-      </div>
-      <div><h4>Pages</h4><ul>
-        <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
-        <li><a href="campaigns.html">Campaigns</a></li><li><a href="gallery.html">Gallery</a></li>
-        <li><a href="awards.html">Awards</a></li><li><a href="news.html">News</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul></div>
-      <div><h4>Contact</h4><ul>
-        <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
-        <li><a href="mailto:info@example.com">info@example.com</a></li>
-      </ul></div>
+      <div class="footer-brand"><span class="fb-hindi">जल प्रहरी दीप सिंह शेखावत</span><span class="fb-english keep-sans">Jal Prahari Deep Singh Shekhawat</span><p class="lang-en">Environmental activist from Badnagar, Kotputli-Behror, Rajasthan.</p><p class="lang-hi">बड़नगर, कोटपूतली-बहरोड़, राजस्थान के पर्यावरण कार्यकर्ता।</p></div>
+      <div><h4 class="lang-en">Pages</h4><h4 class="lang-hi">पेज</h4><ul><li><a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a></li><li><a href="about.html"><span class="lang-en">About</span><span class="lang-hi">परिचय</span></a></li><li><a href="campaigns.html"><span class="lang-en">Campaigns</span><span class="lang-hi">अभियान</span></a></li><li><a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a></li><li><a href="awards.html"><span class="lang-en">Awards</span><span class="lang-hi">पुरस्कार</span></a></li><li><a href="news.html"><span class="lang-en">News</span><span class="lang-hi">समाचार</span></a></li><li><a href="contact.html"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></a></li></ul></div>
+      <div><h4 class="lang-en">Contact</h4><h4 class="lang-hi">संपर्क</h4><ul><li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li><li><a href="mailto:info@example.com">info@example.com</a></li></ul></div>
     </div>
-    <p class="footer-bottom">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</p>
+    <p class="footer-bottom"><span class="lang-en">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</span><span class="lang-hi">© 2026 दीप सिंह शेखावत — जल प्रहरी। सर्वाधिकार सुरक्षित।</span></p>
   </div>
 </footer>
-
+<script src="script.js"></script>
 <script>
-function showTab(name) {
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  event.target.classList.add('active');
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
 }
 </script>
 </body>

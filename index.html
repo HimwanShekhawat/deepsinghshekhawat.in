@@ -1,43 +1,52 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="hi-en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>जल प्रहरी दीप सिंह शेखावत | Jal Prahari Deep Singh Shekhawat</title>
-  <meta name="description" content="Environmental activist Deep Singh Shekhawat walking 3700km barefoot across Rajasthan for water conservation and environmental awareness.">
+  <meta name="description"
+    content="Deep Singh Shekhawat — Jal Prahari — walks 3700km barefoot across Rajasthan for water conservation and environmental awareness.">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* HOME SPECIFIC */
+    /* HOME HERO */
     .hero {
       min-height: 100vh;
       position: relative;
-      display: flex; align-items: center;
+      display: flex;
+      align-items: center;
       overflow: hidden;
       background: var(--green-dark);
     }
+
     .hero-bg {
-      position: absolute; inset: 0;
+      position: absolute;
+      inset: 0;
       /*
         =============================================
         HERO BACKGROUND PHOTO
-        Replace the background-color below with:
-        background-image: url('images/hero-photo.jpg');
+        Replace background-color with:
+        background-image: url('images/hero.jpg');
         background-size: cover;
         background-position: center top;
         =============================================
       */
       background-color: #2D6A4F;
-      opacity: 0.5;
     }
+
     .hero-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(90deg, rgba(27,67,50,0.95) 40%, rgba(27,67,50,0.4) 100%);
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(27, 67, 50, 0.95) 40%, rgba(27, 67, 50, 0.4) 100%);
     }
+
     .hero-content {
-      position: relative; z-index: 2;
+      position: relative;
+      z-index: 2;
       max-width: 620px;
       padding: 120px 40px 80px;
     }
+
     .hero-eyebrow {
       display: inline-block;
       background: var(--green-mid);
@@ -50,435 +59,506 @@
       border-radius: 3px;
       margin-bottom: 24px;
     }
-    .hero-hindi {
+
+    .hero-hindi-name {
       font-family: 'Tiro Devanagari Hindi', serif;
-      font-size: clamp(28px, 4vw, 48px);
+      font-size: clamp(24px, 3.5vw, 42px);
       color: var(--green-light);
       line-height: 1.3;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
+
     .hero h1 {
       color: var(--white);
       margin-bottom: 16px;
     }
+
     .hero-sub {
-      color: rgba(255,255,255,0.8);
+      color: rgba(255, 255, 255, 0.82);
       font-size: 17px;
       max-width: 480px;
       margin-bottom: 36px;
     }
-    .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
 
-    /* STATS SECTION */
-    .stats-section { padding: 0; }
-    .stats-section .stats-grid { border-radius: 0; border: none; }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
 
-    /* INTRO SPLIT */
+    /* INTRO */
     .intro-image {
       border-radius: 8px;
       overflow: hidden;
       aspect-ratio: 4/5;
       background: var(--sand);
     }
+
     .intro-image img {
-      width: 100%; height: 100%; object-fit: cover;
-      /*
-        =============================================
-        ABOUT PHOTO (left column on home page)
-        Replace src below with your photo path:
-        <img src="images/about-photo.jpg" ...>
-        =============================================
-      */
-    }
-    .intro-text { padding: 20px 0; }
-    .intro-text h2 { margin-bottom: 20px; }
-    .intro-text p { color: var(--muted); margin-bottom: 16px; font-size: 16px; }
-    .pillars { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
-    .pillar {
-      display: flex; align-items: center; gap: 12px;
-      font-size: 15px; font-weight: 500; color: var(--green-dark);
-    }
-    .pillar-icon {
-      width: 36px; height: 36px;
-      background: var(--sand);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; flex-shrink: 0;
-    }
-
-    /* CAMPAIGNS SECTION */
-    .campaigns-section { background: var(--sand); }
-
-    /* AWARDS STRIP */
-    .awards-strip { background: var(--green-dark); padding: 40px 0; overflow: hidden; }
-    .awards-scroll {
-      display: flex; gap: 40px;
-      animation: scroll 20s linear infinite;
-      white-space: nowrap;
-    }
-    .award-chip {
-      display: inline-flex; align-items: center; gap: 10px;
-      color: rgba(255,255,255,0.85);
-      font-size: 14px; font-weight: 500;
-      flex-shrink: 0;
-    }
-    .award-chip::before {
-      content: '🏆';
-    }
-    @keyframes scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    /* GALLERY PREVIEW */
-    .gallery-preview-section { background: var(--white); }
-    .gallery-preview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      grid-template-rows: 240px 240px;
-      gap: 12px;
-    }
-    .gallery-preview-grid .gallery-item:first-child {
-      grid-row: 1 / 3;
-    }
-    .gallery-preview-grid .gallery-item {
-      aspect-ratio: unset;
+      width: 100%;
       height: 100%;
+      object-fit: cover;
+    }
+
+    .intro-text p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 16px;
+    }
+
+    /* CAMPAIGN CARDS */
+    .campaigns-bg {
+      background: var(--sand);
     }
 
     @media (max-width: 900px) {
-      .hero-content { padding: 100px 20px 60px; }
-      .gallery-preview-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
-      .gallery-preview-grid .gallery-item:first-child { grid-row: auto; }
+      .hero-content {
+        padding: 100px 20px 60px;
+      }
     }
   </style>
 </head>
+
 <body>
 
-<!-- NAVIGATION -->
-<nav>
-  <div class="nav-logo">
-    <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
-    <span class="english">Jal Prahari Deep Singh Shekhawat</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="index.html" class="active">Home</a></li>
-    <li><a href="about.html">About</a></li>
-    <li><a href="campaigns.html">Campaigns</a></li>
-    <li><a href="gallery.html">Gallery</a></li>
-    <li><a href="awards.html">Awards</a></li>
-    <li><a href="news.html">News</a></li>
-    <li><a href="contact.html" class="nav-cta">Contact</a></li>
-  </ul>
-</nav>
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav>
+    <a class="nav-logo" href="index.html">
+      <span class="nl-hindi">जल प्रहरी दीप सिंह शेखावत</span>
+      <span class="nl-english keep-sans">Jal Prahari Deep Singh Shekhawat</span>
+    </a>
 
-<div class="page">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg">
-      <!--
-        =============================================
-        HERO BACKGROUND IMAGE
-        To add hero photo: remove the div above and
-        add style to .hero-bg in CSS:
-        background-image: url('images/YOUR-HERO-PHOTO.jpg');
-        background-size: cover;
-        background-position: center;
-        =============================================
-      -->
-    </div>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <span class="hero-eyebrow">Badnagar · Kotputli-Behror · Rajasthan</span>
-      <p class="hero-hindi">नंगे पांव — धरती माँ के लिए</p>
-      <h1>Walking Barefoot<br>for Mother Earth</h1>
-      <p class="hero-sub">
-        Deep Singh Shekhawat has walked 3,700 km barefoot
-        across Rajasthan — village to village — spreading
-        the message of water conservation, tree plantation,
-        and a plastic-free future.
-      </p>
-      <div class="hero-buttons">
-        <a href="about.html" class="btn btn-green">His Journey</a>
-        <a href="campaigns.html" class="btn btn-outline" style="color:var(--white);border-color:rgba(255,255,255,0.5);">See Campaigns</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- IMPACT STATS -->
-  <section class="stats-section">
-    <div class="stats-grid">
-      <div class="stat-box">
-        <span class="stat-number">3,700 <span class="stat-unit">km</span></span>
-        <span class="stat-label">Barefoot Distance Covered</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-number">10 <span class="stat-unit">Lakh</span></span>
-        <span class="stat-label">People Reached</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-number">1 <span class="stat-unit">Lakh</span></span>
-        <span class="stat-label">Trees Planted</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-number">1,000<span class="stat-unit">+</span></span>
-        <span class="stat-label">Schools &amp; Villages Visited</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- INTRO ABOUT -->
-  <section>
-    <div class="container">
-      <div class="grid-2">
-        <div class="intro-image">
-          <!--
-            =============================================
-            ABOUT SECTION PHOTO
-            Replace placeholder with:
-            <img src="images/DSS-portrait.jpg"
-                 alt="Deep Singh Shekhawat">
-            =============================================
-          -->
-          <div class="img-placeholder">
-            📷 Add portrait photo here<br>
-            <small>Paste: images/DSS-portrait.jpg</small>
-          </div>
+    <!-- Desktop links -->
+    <ul class="nav-links">
+      <li><a href="index.html" class="active lang-en">Home</a><a href="index.html" class="active lang-hi">होम</a></li>
+      <li><a href="about.html" class="lang-en">About</a><a href="about.html" class="lang-hi">परिचय</a></li>
+      <li><a href="campaigns.html" class="lang-en">Campaigns</a><a href="campaigns.html" class="lang-hi">अभियान</a></li>
+      <li><a href="gallery.html" class="lang-en">Gallery</a><a href="gallery.html" class="lang-hi">गैलरी</a></li>
+      <li><a href="awards.html" class="lang-en">Awards</a><a href="awards.html" class="lang-hi">पुरस्कार</a></li>
+      <li><a href="news.html" class="lang-en">News</a><a href="news.html" class="lang-hi">समाचार</a></li>
+      <li><a href="contact.html" class="nav-cta lang-en">Contact</a><a href="contact.html"
+          class="nav-cta lang-hi">संपर्क</a></li>
+      <!-- Language Switch Desktop -->
+      <li>
+        <div class="lang-toggle keep-sans">
+          <button id="btn-en" data-lang-en class="active">EN</button>
+          <button id="btn-hi" data-lang-hi>हि</button>
         </div>
-        <div class="intro-text">
-          <span class="section-label">Who He Is</span>
-          <h2 class="hindi-heading">जल प्रहरी दीप सिंह शेखावत</h2>
-          <p>
-            Deep Singh Shekhawat is an environmental activist from
-            Badnagar, Kotputli-Behror, Rajasthan — known as
-            <strong>Jal Prahari</strong> (Water Guardian). Since
-            4 September 2022, he has dedicated his life to raising
-            awareness about water conservation and environmental
-            protection across rural Rajasthan.
-          </p>
-          <p>
-            Inspired by water conservationist Dr. Rajendra Singh and
-            moved by the COVID-19 pandemic, Shekhawat chose a path
-            of service — walking barefoot from village to village,
-            speaking in schools, organising Pani Panchayats, and
-            planting trees at every occasion.
-          </p>
-          <div class="pillars">
-            <div class="pillar"><span class="pillar-icon">💧</span> Water Conservation</div>
-            <div class="pillar"><span class="pillar-icon">🌳</span> Tree Plantation</div>
-            <div class="pillar"><span class="pillar-icon">🌾</span> Pesticide-Free Farming</div>
-            <div class="pillar"><span class="pillar-icon">🚫</span> Plastic-Free Environment</div>
-            <div class="pillar"><span class="pillar-icon">🤝</span> Drug Awareness</div>
-          </div>
-          <a href="about.html" class="btn btn-green">Read Full Story</a>
-        </div>
-      </div>
-    </div>
-  </section>
+      </li>
+    </ul>
 
-  <!-- CAMPAIGNS -->
-  <section class="campaigns-section">
-    <div class="container">
-      <span class="section-label">His Work</span>
-      <h2 class="hindi-heading" style="margin-bottom:40px;">प्रमुख अभियान</h2>
-      <div class="grid-3">
+    <!-- Hamburger (mobile only) -->
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
 
-        <div class="campaign-card">
-          <!--
-            =============================================
-            CAMPAIGN CARD 1 PHOTO
-            Replace with: <img src="images/padyatra.jpg" alt="Padyatra">
-            =============================================
-          -->
-          <div style="height:220px; background:var(--sand);">
-            <div class="img-placeholder">📷 Padyatra photo<br><small>images/padyatra.jpg</small></div>
-          </div>
-          <div class="campaign-card-body">
-            <h3>पानी पेड़ प्रकृति बचाओ पदयात्रा</h3>
-            <p>Barefoot village-to-village march started 17 Sept 2024. Covered 3,700 km across 500+ villages of Rajasthan.</p>
-            <a href="campaigns.html" class="card-link">Know More →</a>
-          </div>
-        </div>
-
-        <div class="campaign-card">
-          <!--
-            =============================================
-            CAMPAIGN CARD 2 PHOTO
-            Replace with: <img src="images/plantation.jpg" alt="Plantation">
-            =============================================
-          -->
-          <div style="height:220px; background:var(--sand);">
-            <div class="img-placeholder">📷 Plantation photo<br><small>images/plantation.jpg</small></div>
-          </div>
-          <div class="campaign-card-body">
-            <h3>हरित बड़नगर घर-घर पौधरोपण</h3>
-            <p>Door-to-door tree plantation in Badnagar. 25,000 saplings planted in 3 months — entirely self-funded.</p>
-            <a href="campaigns.html" class="card-link">Know More →</a>
-          </div>
-        </div>
-
-        <div class="campaign-card">
-          <!--
-            =============================================
-            CAMPAIGN CARD 3 PHOTO
-            Replace with: <img src="images/plastic-pen.jpg" alt="Plastic Pen">
-            =============================================
-          -->
-          <div style="height:220px; background:var(--sand);">
-            <div class="img-placeholder">📷 Plastic pen photo<br><small>images/plastic-pen.jpg</small></div>
-          </div>
-          <div class="campaign-card-body">
-            <h3>प्लास्टिक पेन जन अभियान</h3>
-            <p>Collected 1 lakh single-use plastic pens from 100+ schools. Students pledged for a plastic-free village.</p>
-            <a href="campaigns.html" class="card-link">Know More →</a>
-          </div>
-        </div>
-
-      </div>
-      <div style="text-align:center; margin-top:40px;">
-        <a href="campaigns.html" class="btn btn-outline">View All Campaigns</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUOTE -->
-  <div class="quote-section">
-    <p class="quote-text">जल है तो कल है, जल है तो जीवन है।</p>
-    <p class="quote-english">"If there is water, there is tomorrow. If there is water, there is life."</p>
-    <span class="quote-attr">— Deep Singh Shekhawat, Jal Prahari</span>
-  </div>
-
-  <!-- AWARDS STRIP -->
-  <div class="awards-strip">
-    <div class="container-wide">
-      <div class="awards-scroll">
-        <span class="award-chip">Jal Prahari Award 2023 — Government of India</span>
-        <span class="award-chip">Felicitated by Former President Ram Nath Kovind</span>
-        <span class="award-chip">Ministry of Jal Shakti Recognition</span>
-        <span class="award-chip">State Level Independence Day Honour — Rajasthan</span>
-        <span class="award-chip">Nadi Yoddha Award — Tarun Bharat Sangh</span>
-        <span class="award-chip">Sundarlal Bahuguna Award</span>
-        <span class="award-chip">District Collector Felicitation — Kotputli-Behror</span>
-        <!-- DUPLICATE for seamless scroll -->
-        <span class="award-chip">Jal Prahari Award 2023 — Government of India</span>
-        <span class="award-chip">Felicitated by Former President Ram Nath Kovind</span>
-        <span class="award-chip">Ministry of Jal Shakti Recognition</span>
-        <span class="award-chip">State Level Independence Day Honour — Rajasthan</span>
-        <span class="award-chip">Nadi Yoddha Award — Tarun Bharat Sangh</span>
-        <span class="award-chip">Sundarlal Bahuguna Award</span>
-      </div>
+  <!-- Mobile Drawer -->
+  <div class="mobile-menu">
+    <ul>
+      <li><a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a></li>
+      <li><a href="about.html"><span class="lang-en">About</span><span class="lang-hi">परिचय</span></a></li>
+      <li><a href="campaigns.html"><span class="lang-en">Campaigns</span><span class="lang-hi">अभियान</span></a></li>
+      <li><a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a></li>
+      <li><a href="awards.html"><span class="lang-en">Awards</span><span class="lang-hi">पुरस्कार</span></a></li>
+      <li><a href="news.html"><span class="lang-en">News</span><span class="lang-hi">समाचार</span></a></li>
+    </ul>
+    <a href="contact.html" class="m-cta"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क
+        करें</span></a>
+    <!-- Language Switch Mobile -->
+    <div class="mobile-lang keep-sans">
+      <button id="m-btn-en" data-lang-en class="active">English</button>
+      <button id="m-btn-hi" data-lang-hi>हिंदी</button>
     </div>
   </div>
+  <!-- ===================================================== -->
 
-  <!-- GALLERY PREVIEW -->
-  <section class="gallery-preview-section">
-    <div class="container">
-      <span class="section-label">From the Field</span>
-      <h2 style="margin-bottom:32px;">Campaign Gallery</h2>
-      <div class="gallery-preview-grid">
-        <!--
+  <div class="page">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-eyebrow keep-sans">Badnagar · Kotputli-Behror · Rajasthan</span>
+
+        <!-- Hindi heading always shows -->
+        <p class="hero-hindi-name">नंगे पांव — धरती माँ के लिए</p>
+
+        <!-- English H1 -->
+        <h1 class="lang-en">Walking Barefoot<br>for Mother Earth</h1>
+        <!-- Hindi H1 -->
+        <h1 class="lang-hi">धरती माँ के लिए<br>नंगे पांव यात्रा</h1>
+
+        <p class="hero-sub lang-en">
+          Deep Singh Shekhawat has walked 3,700 km barefoot across Rajasthan — village to village — spreading the
+          message of water conservation, tree plantation, and a plastic-free future.
+        </p>
+        <p class="hero-sub lang-hi">
+          दीप सिंह शेखावत ने राजस्थान में गांव-गांव 3,700 किलोमीटर नंगे पांव चलकर जल संरक्षण, पेड़ लगाओ और प्लास्टिक
+          मुक्त जीवन का संदेश दिया है।
+        </p>
+
+        <div class="hero-buttons">
+          <a href="about.html" class="btn btn-green lang-en">His Journey</a>
+          <a href="about.html" class="btn btn-green lang-hi">उनकी यात्रा</a>
+          <a href="campaigns.html" class="btn btn-outline lang-en"
+            style="color:var(--white);border-color:rgba(255,255,255,0.5);">See Campaigns</a>
+          <a href="campaigns.html" class="btn btn-outline lang-hi"
+            style="color:var(--white);border-color:rgba(255,255,255,0.5);">अभियान देखें</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section style="padding:0;">
+      <div class="stats-grid" style="border-radius:0; border:none;">
+        <div class="stat-box">
+          <span class="stat-number keep-sans">3,700 <span class="stat-unit">km</span></span>
+          <span class="stat-label lang-en">Barefoot Distance Covered</span>
+          <span class="stat-label lang-hi">नंगे पांव दूरी तय की</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number keep-sans">10 <span class="stat-unit lang-en">Lakh</span><span
+              class="stat-unit lang-hi">लाख</span></span>
+          <span class="stat-label lang-en">People Reached</span>
+          <span class="stat-label lang-hi">लोगों तक पहुंचे</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number keep-sans">1 <span class="stat-unit lang-en">Lakh</span><span
+              class="stat-unit lang-hi">लाख</span></span>
+          <span class="stat-label lang-en">Trees Planted</span>
+          <span class="stat-label lang-hi">पौधे लगाए</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number keep-sans">1,000<span class="stat-unit">+</span></span>
+          <span class="stat-label lang-en">Schools &amp; Villages Visited</span>
+          <span class="stat-label lang-hi">स्कूल और गांव में गए</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT INTRO -->
+    <section>
+      <div class="container">
+        <div class="grid-2">
+          <div class="intro-image">
+            <!--
+            =============================================
+            PORTRAIT PHOTO
+            <img src="images/DSS-portrait.jpg" alt="Deep Singh Shekhawat">
+            =============================================
+          -->
+            <div class="img-placeholder">
+              📷 <span class="lang-en">Add portrait photo<br><small>images/DSS-portrait.jpg</small></span>
+              <span class="lang-hi">फोटो जोड़ें<br><small>images/DSS-portrait.jpg</small></span>
+            </div>
+          </div>
+          <div class="intro-text">
+            <span class="section-label lang-en">Who He Is</span>
+            <span class="section-label lang-hi">उनके बारे में</span>
+
+            <h2 class="hindi-heading">जल प्रहरी दीप सिंह शेखावत</h2>
+
+            <p class="lang-en">
+              Deep Singh Shekhawat is an environmental activist from Badnagar, Kotputli-Behror, Rajasthan — known as
+              <strong>Jal Prahari</strong> (Water Guardian). Since 4 September 2022, he has dedicated his life to
+              raising environmental awareness across rural Rajasthan.
+            </p>
+            <p class="lang-hi">
+              दीप सिंह शेखावत राजस्थान के बड़नगर, कोटपूतली-बहरोड़ के पर्यावरण कार्यकर्ता हैं। उन्हें <strong>जल
+                प्रहरी</strong> के नाम से जाना जाता है। 4 सितंबर 2022 से उन्होंने अपना जीवन ग्रामीण राजस्थान में
+              पर्यावरण जागरूकता के लिए समर्पित कर दिया है।
+            </p>
+            <p class="lang-en">
+              Inspired by water conservationist Dr. Rajendra Singh and moved by the COVID-19 pandemic, Shekhawat walks
+              barefoot from village to village, speaking in schools, organising Pani Panchayats, and planting trees at
+              every occasion.
+            </p>
+            <p class="lang-hi">
+              जल संरक्षक डॉ. राजेंद्र सिंह से प्रेरित और कोविड-19 महामारी से प्रभावित होकर, शेखावत गांव-गांव नंगे पांव
+              चलते हैं, स्कूलों में बोलते हैं, पानी पंचायत आयोजित करते हैं और हर अवसर पर पेड़ लगाते हैं।
+            </p>
+
+            <div class="pillars">
+              <div class="pillar"><span class="pillar-icon">💧</span> <span class="lang-en">Water
+                  Conservation</span><span class="lang-hi">जल संरक्षण</span></div>
+              <div class="pillar"><span class="pillar-icon">🌳</span> <span class="lang-en">Tree Plantation</span><span
+                  class="lang-hi">पेड़-पौधे लगाना</span></div>
+              <div class="pillar"><span class="pillar-icon">🌾</span> <span class="lang-en">Pesticide-Free
+                  Farming</span><span class="lang-hi">जहरमुक्त खेती</span></div>
+              <div class="pillar"><span class="pillar-icon">🚫</span> <span class="lang-en">Plastic-Free
+                  Environment</span><span class="lang-hi">प्लास्टिक मुक्त वातावरण</span></div>
+              <div class="pillar"><span class="pillar-icon">🤝</span> <span class="lang-en">Drug Awareness</span><span
+                  class="lang-hi">नशामुक्ति जागरूकता</span></div>
+            </div>
+
+            <a href="about.html" class="btn btn-green lang-en">Read Full Story</a>
+            <a href="about.html" class="btn btn-green lang-hi">पूरी कहानी पढ़ें</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPAIGNS -->
+    <section class="campaigns-bg">
+      <div class="container">
+        <span class="section-label lang-en">His Work</span>
+        <span class="section-label lang-hi">उनके अभियान</span>
+        <h2 class="hindi-heading" style="margin-bottom:40px;">प्रमुख अभियान</h2>
+        <div class="grid-3">
+
+          <div class="campaign-card">
+            <div class="campaign-card-img">
+              <!--
+              =============================================
+              CAMPAIGN 1 PHOTO
+              <img src="images/padyatra.jpg" alt="Padyatra">
+              =============================================
+            -->
+              <div class="img-placeholder">📷 <small>images/padyatra.jpg</small></div>
+            </div>
+            <div class="campaign-card-body">
+              <h3>पानी पेड़ प्रकृति बचाओ पदयात्रा</h3>
+              <p class="lang-en">Barefoot village-to-village march started 17 Sept 2024. Covered 3,700 km across 500+
+                villages of Rajasthan.</p>
+              <p class="lang-hi">17 सितंबर 2024 को शुरू हुई नंगे पांव पदयात्रा। राजस्थान के 500+ गांवों में 3,700 किमी
+                की दूरी तय की।</p>
+              <a href="campaigns.html" class="card-link lang-en">Know More →</a>
+              <a href="campaigns.html" class="card-link lang-hi">और जानें →</a>
+            </div>
+          </div>
+
+          <div class="campaign-card">
+            <div class="campaign-card-img">
+              <!--
+              =============================================
+              CAMPAIGN 2 PHOTO
+              <img src="images/plantation.jpg" alt="Plantation">
+              =============================================
+            -->
+              <div class="img-placeholder">📷 <small>images/plantation.jpg</small></div>
+            </div>
+            <div class="campaign-card-body">
+              <h3>हरित बड़नगर घर-घर पौधरोपण</h3>
+              <p class="lang-en">Door-to-door tree plantation in Badnagar. 25,000 saplings planted in 3 months —
+                entirely self-funded.</p>
+              <p class="lang-hi">बड़नगर में घर-घर पौधरोपण अभियान। 3 महीने में 25,000 पौधे — पूरी तरह अपने खर्च पर।</p>
+              <a href="campaigns.html" class="card-link lang-en">Know More →</a>
+              <a href="campaigns.html" class="card-link lang-hi">और जानें →</a>
+            </div>
+          </div>
+
+          <div class="campaign-card">
+            <div class="campaign-card-img">
+              <!--
+              =============================================
+              CAMPAIGN 3 PHOTO
+              <img src="images/plastic-pen.jpg" alt="Plastic Pen">
+              =============================================
+            -->
+              <div class="img-placeholder">📷 <small>images/plastic-pen.jpg</small></div>
+            </div>
+            <div class="campaign-card-body">
+              <h3>प्लास्टिक पेन जन अभियान</h3>
+              <p class="lang-en">Collected 1 lakh single-use plastic pens from 100+ schools. Students pledged for a
+                plastic-free village.</p>
+              <p class="lang-hi">100+ स्कूलों से 1 लाख सिंगल यूज प्लास्टिक पेन एकत्रित किए। विद्यार्थियों ने प्लास्टिक
+                मुक्त गांव का संकल्प लिया।</p>
+              <a href="campaigns.html" class="card-link lang-en">Know More →</a>
+              <a href="campaigns.html" class="card-link lang-hi">और जानें →</a>
+            </div>
+          </div>
+
+        </div>
+        <div style="text-align:center; margin-top:40px;">
+          <a href="campaigns.html" class="btn btn-outline lang-en">View All Campaigns</a>
+          <a href="campaigns.html" class="btn btn-outline lang-hi">सभी अभियान देखें</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <div class="quote-section">
+      <p class="quote-text">जल है तो कल है, जल है तो जीवन है।</p>
+      <p class="quote-english lang-en">"If there is water, there is tomorrow. If there is water, there is life."</p>
+      <p class="quote-english lang-hi">"जल है तो कल है, जल है तो जीवन है।"</p>
+      <span class="quote-attr">— दीप सिंह शेखावत, जल प्रहरी</span>
+    </div>
+
+    <!-- AWARDS SCROLL -->
+    <div class="awards-strip">
+      <div class="container-wide">
+        <div class="awards-scroll">
+          <span class="award-chip lang-en">Jal Prahari Award 2023 — Government of India</span>
+          <span class="award-chip lang-hi">जल प्रहरी अवॉर्ड 2023 — भारत सरकार</span>
+          <span class="award-chip lang-en">Felicitated by Former President Ram Nath Kovind</span>
+          <span class="award-chip lang-hi">पूर्व राष्ट्रपति रामनाथ कोविंद द्वारा सम्मानित</span>
+          <span class="award-chip lang-en">Ministry of Jal Shakti Recognition</span>
+          <span class="award-chip lang-hi">जल शक्ति मंत्रालय सम्मान</span>
+          <span class="award-chip lang-en">State Level Independence Day Honour</span>
+          <span class="award-chip lang-hi">राज्य स्तरीय स्वतंत्रता दिवस सम्मान</span>
+          <span class="award-chip lang-en">Nadi Yoddha Award — Tarun Bharat Sangh</span>
+          <span class="award-chip lang-hi">नदी योद्धा अवॉर्ड — तरुण भारत संघ</span>
+          <!-- duplicate for seamless loop -->
+          <span class="award-chip lang-en">Jal Prahari Award 2023 — Government of India</span>
+          <span class="award-chip lang-hi">जल प्रहरी अवॉर्ड 2023 — भारत सरकार</span>
+          <span class="award-chip lang-en">Felicitated by Former President Ram Nath Kovind</span>
+          <span class="award-chip lang-hi">पूर्व राष्ट्रपति रामनाथ कोविंद द्वारा सम्मानित</span>
+          <span class="award-chip lang-en">Ministry of Jal Shakti Recognition</span>
+          <span class="award-chip lang-hi">जल शक्ति मंत्रालय सम्मान</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GALLERY PREVIEW -->
+    <section>
+      <div class="container">
+        <span class="section-label lang-en">From the Field</span>
+        <span class="section-label lang-hi">अभियान की झलकियां</span>
+        <h2 style="margin-bottom:32px;" class="lang-en">Campaign Gallery</h2>
+        <h2 style="margin-bottom:32px;" class="lang-hi">गैलरी</h2>
+        <div class="gallery-grid">
+          <!--
           =============================================
-          GALLERY PREVIEW PHOTOS (6 photos)
-          Replace each placeholder div with:
-          <img src="images/gallery-1.jpg" alt="Caption">
+          GALLERY PREVIEW PHOTOS
+          Replace each placeholder with:
+          <div class="gallery-item">
+            <img src="images/gallery-1.jpg" alt="caption">
+          </div>
           =============================================
         -->
-        <div class="gallery-item"><div class="img-placeholder">📷 Gallery Photo 1<br><small>images/gallery-1.jpg</small></div></div>
-        <div class="gallery-item"><div class="img-placeholder">📷 Gallery Photo 2<br><small>images/gallery-2.jpg</small></div></div>
-        <div class="gallery-item"><div class="img-placeholder">📷 Gallery Photo 3<br><small>images/gallery-3.jpg</small></div></div>
-        <div class="gallery-item"><div class="img-placeholder">📷 Gallery Photo 4<br><small>images/gallery-4.jpg</small></div></div>
-        <div class="gallery-item"><div class="img-placeholder">📷 Gallery Photo 5<br><small>images/gallery-5.jpg</small></div></div>
+          <div class="gallery-item">
+            <div class="img-placeholder">📷<br><small>gallery-1.jpg</small></div>
+          </div>
+          <div class="gallery-item">
+            <div class="img-placeholder">📷<br><small>gallery-2.jpg</small></div>
+          </div>
+          <div class="gallery-item">
+            <div class="img-placeholder">📷<br><small>gallery-3.jpg</small></div>
+          </div>
+          <div class="gallery-item">
+            <div class="img-placeholder">📷<br><small>gallery-4.jpg</small></div>
+          </div>
+          <div class="gallery-item">
+            <div class="img-placeholder">📷<br><small>gallery-5.jpg</small></div>
+          </div>
+          <div class="gallery-item">
+            <div class="img-placeholder">📷<br><small>gallery-6.jpg</small></div>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:32px;">
+          <a href="gallery.html" class="btn btn-outline lang-en">View Full Gallery</a>
+          <a href="gallery.html" class="btn btn-outline lang-hi">पूरी गैलरी देखें</a>
+        </div>
       </div>
-      <div style="text-align:center; margin-top:32px;">
-        <a href="gallery.html" class="btn btn-outline">View Full Gallery</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- LATEST NEWS PREVIEW -->
-  <section style="background:var(--sand);">
+    <!-- NEWS PREVIEW -->
+    <section style="background:var(--sand);">
+      <div class="container">
+        <span class="section-label lang-en">Media Coverage</span>
+        <span class="section-label lang-hi">मीडिया कवरेज</span>
+        <h2 style="margin-bottom:32px;" class="lang-en">In the News</h2>
+        <h2 style="margin-bottom:32px;" class="lang-hi">समाचार में</h2>
+
+        <div class="news-card">
+          <span class="news-source keep-sans">Dainik Bhaskar</span>
+          <div>
+            <h4>नंगे पैर यात्रा के दो साल पूरे, 3700 किमी का सफर तय</h4>
+            <p class="date keep-sans">2026</p>
+            <a href="https://dainik.bhaskar.com/FV0IdWtmz6b" target="_blank">
+              <span class="lang-en">Read Article →</span>
+              <span class="lang-hi">लेख पढ़ें →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <span class="news-source keep-sans">Dainik Bhaskar</span>
+          <div>
+            <h4>जल बचाने की जगाई आलख, दीपसिंह 2500 किमी पैदल चले</h4>
+            <p class="date keep-sans">22 March 2025</p>
+            <a href="https://www.bhaskar.com/amp/local/rajasthan/jaipur/news/the-message-of-planting-trees-was-given-by-the-barefoot-march-133696116.html"
+              target="_blank">
+              <span class="lang-en">Read Article →</span>
+              <span class="lang-hi">लेख पढ़ें →</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <span class="news-source keep-sans">Rajasthan Patrika</span>
+          <div>
+            <h4>Environmentalist Deep Singh Shekhawat arrived barefoot</h4>
+            <p class="date keep-sans">2025</p>
+            <a href="https://www.patrika.com/jaipur-news/neemrana-environmentalist-and-water-guard-deep-singh-shekhawat-participated-arrived-barefoot-19566261"
+              target="_blank">
+              <span class="lang-en">Read Article →</span>
+              <span class="lang-hi">लेख पढ़ें →</span>
+            </a>
+          </div>
+        </div>
+
+        <div style="margin-top:32px;">
+          <a href="news.html" class="btn btn-green lang-en">All News Coverage</a>
+          <a href="news.html" class="btn btn-green lang-hi">सभी समाचार देखें</a>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end .page -->
+
+  <!-- FOOTER -->
+  <footer>
     <div class="container">
-      <span class="section-label">Media Coverage</span>
-      <h2 style="margin-bottom:32px;">In the News</h2>
-      <div class="news-card">
-        <span class="news-source">Dainik Bhaskar</span>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="fb-hindi">जल प्रहरी दीप सिंह शेखावत</span>
+          <span class="fb-english keep-sans">Jal Prahari Deep Singh Shekhawat</span>
+          <p class="lang-en">Environmental activist from Badnagar, Kotputli-Behror, Rajasthan — walking barefoot for
+            water, trees, and nature.</p>
+          <p class="lang-hi">बड़नगर, कोटपूतली-बहरोड़, राजस्थान के पर्यावरण कार्यकर्ता — जल, पेड़ और प्रकृति के लिए नंगे
+            पांव चलते हैं।</p>
+        </div>
         <div>
-          <h4>नंगे पैर यात्रा के दो साल पूरे, 3700 किमी का सफर तय</h4>
-          <p class="date">2026</p>
-          <!--
+          <h4 class="lang-en">Pages</h4>
+          <h4 class="lang-hi">पेज</h4>
+          <ul>
+            <li><a href="index.html"><span class="lang-en">Home</span><span class="lang-hi">होम</span></a></li>
+            <li><a href="about.html"><span class="lang-en">About</span><span class="lang-hi">परिचय</span></a></li>
+            <li><a href="campaigns.html"><span class="lang-en">Campaigns</span><span class="lang-hi">अभियान</span></a>
+            </li>
+            <li><a href="gallery.html"><span class="lang-en">Gallery</span><span class="lang-hi">गैलरी</span></a></li>
+            <li><a href="awards.html"><span class="lang-en">Awards</span><span class="lang-hi">पुरस्कार</span></a></li>
+            <li><a href="news.html"><span class="lang-en">News</span><span class="lang-hi">समाचार</span></a></li>
+            <li><a href="contact.html"><span class="lang-en">Contact</span><span class="lang-hi">संपर्क</span></a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="lang-en">Contact</h4>
+          <h4 class="lang-hi">संपर्क</h4>
+          <ul>
+            <!--
             =============================================
-            NEWS LINK 1
-            Replace # with actual article URL
+            REPLACE WITH ACTUAL CONTACT DETAILS
             =============================================
           -->
-          <a href="https://dainik.bhaskar.com/FV0IdWtmz6b" target="_blank">Read Article →</a>
+            <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
+            <li><a href="mailto:info@example.com">info@example.com</a></li>
+            <li><a href="#"><span class="lang-en">Badnagar, Kotputli-Behror, Rajasthan</span><span
+                  class="lang-hi">बड़नगर, कोटपूतली-बहरोड़, राजस्थान</span></a></li>
+          </ul>
         </div>
       </div>
-      <div class="news-card">
-        <span class="news-source">Dainik Bhaskar</span>
-        <div>
-          <h4>जल बचाने की जगाई आलख, दीपसिंह 2500 किमी पैदल चले</h4>
-          <p class="date">22 March 2025</p>
-          <a href="https://www.bhaskar.com/amp/local/rajasthan/jaipur/news/the-message-of-planting-trees-was-given-by-the-barefoot-march-133696116.html" target="_blank">Read Article →</a>
-        </div>
-      </div>
-      <div class="news-card">
-        <span class="news-source">Rajasthan Patrika</span>
-        <div>
-          <h4>Environmentalist and Water Guard Deep Singh Shekhawat arrived barefoot</h4>
-          <p class="date">2025</p>
-          <a href="https://www.patrika.com/jaipur-news/neemrana-environmentalist-and-water-guard-deep-singh-shekhawat-participated-arrived-barefoot-19566261" target="_blank">Read Article →</a>
-        </div>
-      </div>
-      <div style="margin-top:32px;">
-        <a href="news.html" class="btn btn-green">All News Coverage</a>
-      </div>
+      <p class="footer-bottom">
+        <span class="lang-en">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</span>
+        <span class="lang-hi">© 2026 दीप सिंह शेखावत — जल प्रहरी। सर्वाधिकार सुरक्षित।</span>
+      </p>
     </div>
-  </section>
+  </footer>
 
-</div><!-- end .page -->
-
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <span class="hindi">जल प्रहरी दीप सिंह शेखावत</span>
-        <span class="english">Jal Prahari Deep Singh Shekhawat</span>
-        <p>Environmental activist from Badnagar, Kotputli-Behror, Rajasthan — walking barefoot for water, trees, and nature.</p>
-      </div>
-      <div>
-        <h4>Pages</h4>
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="campaigns.html">Campaigns</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="awards.html">Awards</a></li>
-          <li><a href="news.html">News</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <!--
-            =============================================
-            CONTACT DETAILS
-            Replace with actual phone and email
-            =============================================
-          -->
-          <li><a href="tel:+91XXXXXXXXXX">+91 XXXXX XXXXX</a></li>
-          <li><a href="mailto:info@example.com">info@example.com</a></li>
-          <li><a href="#">Badnagar, Kotputli-Behror</a></li>
-          <li><a href="#">Rajasthan, India</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="footer-bottom">© 2026 Deep Singh Shekhawat — Jal Prahari. All rights reserved.</p>
-  </div>
-</footer>
-
+  <script src="script.js"></script>
 </body>
+
 </html>
